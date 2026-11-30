@@ -43,37 +43,52 @@ footer a{color:var(--mu);text-decoration:none;font-size:14px} footer a:hover{col
 <header><div class="wrap"><a class="logo" href="/">Res<em>on</em>iq</a><span class="mono">Privacy</span></div></header>
 <main><div class="wrap">
 
-<span class="mono">Last updated 11 October 2026</span>
+<span class="mono">Last updated 29 November 2026</span>
 <h1>Privacy</h1>
-<p class="lead">Short version: Resoniq doesn’t have a server, doesn’t track you, and doesn’t sell anything about you. Here’s exactly what each part touches.</p>
+<p class="lead">Short version: if you make a Resoniq account, we keep your email address, your name if you share it, and how you signed in. Everything else stays on your phone or your Resoniq box. We don’t track you and we don’t sell anything about you. Here’s exactly what each part touches.</p>
+<!-- TODO(owner): add the legal name of the business that runs Resoniq and a contact email for privacy requests. -->
 
-<h2><span class="n">01</span>The app</h2>
+<h2><span class="n">01</span>Your account</h2>
 <ul>
-<li><strong>Sign in with Apple.</strong> If you sign in, Apple gives the app a random identifier for your account, and the first time only, the name and email you choose to share. These are kept in your iPhone’s Keychain. They aren’t sent to us or anyone else.</li>
-<li><strong>Guest mode</strong> stores a random identifier on your phone and nothing else.</li>
-<li><strong>Your settings, profiles and favorites</strong> are saved on your phone so they’re there next time you open the app.</li>
+<li><strong>Signing in.</strong> You can sign in with Apple, Google, Facebook or your email address. We never get a password: Apple, Google or Facebook confirm who you are, and email sign-in uses a one-time code.</li>
+<li><strong>What we keep.</strong> Your account ID, your email address, which sign-in you used, the name and profile details the sign-in service shares (you can change the name in the app), and when your email was confirmed. If you pick “Hide my email” with Apple, we only ever see Apple’s relay address.</li>
+<li><strong>Where it’s kept.</strong> Accounts are stored with <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, a hosted database that encrypts data at rest and only accepts encrypted connections. Supabase’s sign-in service also keeps routine records such as when you signed in and from which IP address.</li>
+<!-- TODO(owner): state the Supabase project's region (setup guide says to pick a US region; confirm it). -->
+<li><strong>Confirmation codes.</strong> To check that an email address is yours, we send it a 6-digit code from <strong>verify@resoniqev.com</strong> through <a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend</a>, an email delivery service. That’s the only email the app sends. We never store the code itself, only a keyed hash of it (HMAC-SHA256 with a secret only our server has). A code stops working after 10 minutes, after 5 wrong tries, or once it’s used. Email sign-in codes are issued by Supabase’s sign-in service, which also stores a hash, not the code.</li>
+<li><strong>Facebook accounts without an email</strong> (made with a phone number): the app asks for an email address and saves it to your account only after you confirm it with a code.</li>
+<li><strong>On your phone</strong>, your sign-in is kept in the iPhone Keychain, on this device only, and never in backups.</li>
+<li><strong>Guest mode</strong> creates no account. It stores a random identifier on your phone and nothing else.</li>
+</ul>
+<p><strong>Deleting your account.</strong> In the app, open Settings → Account → Delete account and data. That deletes your account, your profile and any pending code from our servers, then erases your sign-in, settings, profiles, favorites and paired box from the phone. To stop using Sign in with Apple for Resoniq as well, open iPhone Settings → your name → Sign in with Apple.</p>
+<!-- TODO(owner): say how long deleted accounts can linger in Supabase backups (depends on your Supabase plan's backup retention). -->
+<!-- TODO(owner): the app does not yet revoke the Apple sign-in token on deletion (SETUP.md "Before release"); Apple asks apps to. Update this paragraph once it does. -->
+
+<h2><span class="n">02</span>The app</h2>
+<ul>
+<li><strong>Your settings, profiles and favorites</strong> are saved on your phone, not on our servers.</li>
 <li><strong>Bluetooth</strong> is used only to talk to the Resoniq box in your car. The app remembers which box it paired with.</li>
 <li><strong>Local network</strong> access is used only to send sound packs and updates to the box over its own Wi-Fi hotspot.</li>
 <li>No analytics, no advertising, no tracking, and no third-party SDKs that collect data.</li>
 </ul>
-<p>You can erase all of it at any time: Settings → Account → Delete account and data. Deleting the app does the same. To stop using Sign in with Apple for Resoniq, open iPhone Settings → your name → Sign in with Apple.</p>
 
-<h2><span class="n">02</span>The box in your car</h2>
+<h2><span class="n">03</span>The box in your car</h2>
 <p>The box reads <strong>throttle position and speed</strong> from the car’s OBD port to drive the sound. It uses them right away and doesn’t store or send them anywhere. It has no internet connection and no GPS, so it doesn’t know or record where you go. Your sound settings are saved on the box itself.</p>
 
-<h2><span class="n">03</span>This website</h2>
+<h2><span class="n">04</span>This website</h2>
 <ul>
 <li><strong>Forms</strong> (the waitlist, questions and suggestions) are delivered to us by <a href="https://formspree.io/legal/privacy-policy" rel="noopener">Formspree</a>. We get what you type, such as your email address. We use it to answer you and to tell waitlist members when Resoniq is available, and nothing else. Ask us and we’ll delete it.</li>
+<!-- TODO(owner): decide how long waitlist and contact-form entries are kept in Formspree, and say so here. -->
 <li><strong>Embedded posts</strong> from TikTok and Instagram are loaded from those services, which may set their own cookies under their own policies.</li>
+<li><strong>Hosting.</strong> The site is served by Vercel, which sees your IP address like any web host.</li>
 <li><strong>Fonts and the 3D model library</strong> load from Google Fonts and jsDelivr, which see your IP address like any website you load files from.</li>
 <li>No analytics or advertising cookies of our own.</li>
 </ul>
 
-<h2><span class="n">04</span>Children</h2>
+<h2><span class="n">05</span>Children</h2>
 <p>Resoniq is made for drivers and isn’t aimed at children.</p>
 
-<h2><span class="n">05</span>Changes and contact</h2>
-<p>If this changes, we’ll update the date at the top. Questions or deletion requests: use the form on the <a href="/support">help page</a>.</p>
+<h2><span class="n">06</span>Changes and contact</h2>
+<p>If this changes, we’ll update the date at the top. Questions, or deleting waitlist and form data: use the form on the <a href="/support">help page</a>. To delete your account, use the app (see section 01).</p>
 </div></main>
 <footer><div class="wrap"><span class="mono">© 2026 Resoniq</span><span><a href="/">Home</a> &nbsp; <a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a> &nbsp; <a href="/support">Help</a></span></div></footer>
 </body>
