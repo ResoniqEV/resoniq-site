@@ -219,7 +219,6 @@ code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px s
 .lg-dot{width:10px;height:10px;border-radius:50%;display:block}
 .lg-dot.live{background:var(--accent)}
 .lg-dot.p3{border:1.5px solid #EEEBE4}
-.lg-dot.p34{border:1.5px solid #B9B5AB}
 .lg-dot.p4{border:1.5px dashed #8A867C}
 .lg-dot.unit{border-radius:2px;background:#26251F;border:1px solid var(--accent)}
 .spk-cards .card{transition:border-color .2s}
@@ -835,35 +834,29 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
           <line x1="305" y1="318" x2="214" y2="334" stroke="#8A867C" stroke-dasharray="3,2"/>
           <text x="208" y="334" fill="#B9B5AB" font-size="10.5" text-anchor="end" font-weight="600">2 · Under rear bumper</text>
           <text x="208" y="347" fill="#8A867C" font-size="9.5" text-anchor="end">Phase 3 · external exhaust sim</text>
-          <!-- 3 AVAS -->
-          <circle cx="320" cy="46" r="17" fill="#0C0C0B" stroke="#B9B5AB" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <text x="320" y="49.5" fill="#B9B5AB" font-size="9" text-anchor="middle">AVAS</text>
-          <text x="320" y="14" fill="#B9B5AB" font-size="10.5" text-anchor="middle" font-weight="600">3 · ADAS / AVAS tap</text>
-          <!-- 4 doors -->
+          <!-- 3 doors -->
           <circle cx="196" cy="168" r="14" fill="#0C0C0B" stroke="#8A867C" stroke-width="1.5" stroke-dasharray="2,3"/>
           <text x="196" y="171.5" fill="#8A867C" font-size="8" text-anchor="middle">SPK</text>
           <line x1="182" y1="168" x2="132" y2="168" stroke="#5E5B54" stroke-dasharray="3,2"/>
-          <text x="126" y="165" fill="#B9B5AB" font-size="10.5" text-anchor="end" font-weight="600">4 · Door panels</text>
+          <text x="126" y="165" fill="#B9B5AB" font-size="10.5" text-anchor="end" font-weight="600">3 · Door panels</text>
           <text x="126" y="178" fill="#8A867C" font-size="9.5" text-anchor="end">Phase 4 · stereo</text>
           <circle cx="444" cy="168" r="14" fill="#0C0C0B" stroke="#8A867C" stroke-width="1.5" stroke-dasharray="2,3"/>
           <text x="444" y="171.5" fill="#8A867C" font-size="8" text-anchor="middle">SPK</text>
           <line x1="458" y1="168" x2="508" y2="168" stroke="#5E5B54" stroke-dasharray="3,2"/>
-          <text x="514" y="172" fill="#B9B5AB" font-size="10.5" font-weight="600">4 · Door panels</text>
+          <text x="514" y="172" fill="#B9B5AB" font-size="10.5" font-weight="600">3 · Door panels</text>
           <!-- unit -->
           <rect x="278" y="243" width="84" height="22" rx="4" fill="#0C0C0B" stroke="#3A3830"/>
           <text x="320" y="257.5" fill="#8A867C" font-size="9" text-anchor="middle">Resoniq unit</text>
           <!-- legend -->
           <circle cx="30" cy="22" r="5" fill="#FF5A1F"/><text x="42" y="26" fill="#B9B5AB" font-size="10">Live now</text>
           <circle cx="30" cy="42" r="5" stroke="#EEEBE4" stroke-dasharray="3,2"/><text x="42" y="46" fill="#B9B5AB" font-size="10">Phase 3</text>
-          <circle cx="30" cy="62" r="5" stroke="#B9B5AB" stroke-dasharray="3,2"/><text x="42" y="66" fill="#B9B5AB" font-size="10">Phase 3/4</text>
-          <circle cx="30" cy="82" r="5" stroke="#8A867C" stroke-dasharray="2,3"/><text x="42" y="86" fill="#B9B5AB" font-size="10">Phase 4</text>
+          <circle cx="30" cy="62" r="5" stroke="#8A867C" stroke-dasharray="2,3"/><text x="42" y="66" fill="#B9B5AB" font-size="10">Phase 4</text>
         </svg>
       </div>
       <div class="spk-bar">
         <div class="spk-legend">
           <span><i class="lg-dot live"></i>Live now</span>
           <span><i class="lg-dot p3"></i>Phase 3</span>
-          <span><i class="lg-dot p34"></i>Phase 3/4</span>
           <span><i class="lg-dot p4"></i>Phase 4</span>
           <span><i class="lg-dot unit"></i>Resoniq unit</span>
         </div>
@@ -871,12 +864,11 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
       </div>
     </div>
 
-    <div class="g3 stagger spk-cards">
+    <div class="g2 stagger spk-cards">
       <div class="card" data-spk="1"><span class="tag live">1 · Live now</span><h3>Interior Trunk Speaker</h3><p>Single coaxial in the trunk, diffused through the rear shelf. Fills the cabin with engine character you feel in the seat. This is the core of the Resoniq experience.</p></div>
       <div class="card" data-spk="2"><span class="tag">2 · Phase 3</span><h3>Under Rear Bumper</h3><p>A weather-sealed external speaker mounted under the rear bumper simulates an exhaust note, audible outside the car and through open windows. Crackle sounds project outward for full effect.</p></div>
-      <div class="card" data-spk="3"><span class="tag">3 · Phase 3 / 4</span><h3>AVAS System Tap</h3><p>The Audi e-tron ships with an AVAS (Acoustic Vehicle Alerting System) speaker in the front for pedestrian warning. Resoniq can tap this channel to add front-end presence to the soundstage, with no new holes drilled.</p></div>
     </div>
-    <div class="note"><svg class="i"><use href="#i-info"/></svg><p><strong>AVAS tap note:</strong> The e-tron's AVAS speaker is EU-mandated and active below ~20 km/h. Resoniq would take over above that speed, blending seamlessly from the pedestrian alert tone into the full engine profile. Zero new drilling, just a clean signal splice behind the front bumper liner.</p></div>
+    
   </div>
 </section>
 
@@ -1096,9 +1088,9 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
       </div>
       <div class="rm-row fade">
         <div class="rm-num">03</div>
-        <div class="rm-body"><span class="rm-label mono">Phase 3 · Hardware v2 (2–4 months)</span><h3>Multi-Speaker + CAN Bus</h3><p>Rear bumper external speaker, AVAS system tap, direct CAN bus for paddle detection and sub-5ms data, and a custom PCB replacing the breadboard stack.</p></div>
+        <div class="rm-body"><span class="rm-label mono">Phase 3 · Hardware v2 (2–4 months)</span><h3>Multi-Speaker + CAN Bus</h3><p>Rear bumper external speaker, direct CAN bus for paddle detection and sub-5ms data, and a custom PCB replacing the breadboard stack.</p></div>
         <div class="rm-pills">
-          <span class="rm-pill">Under-bumper speaker</span><span class="rm-pill">AVAS channel tap</span><span class="rm-pill">CAN bus integration</span><span class="rm-pill">Paddle shift detection</span><span class="rm-pill">Torque + battery readout</span>
+          <span class="rm-pill">Under-bumper speaker</span><span class="rm-pill">CAN bus integration</span><span class="rm-pill">Paddle shift detection</span><span class="rm-pill">Torque + battery readout</span>
           <span class="rm-pill wip"><svg class="i i-sm" style="color:var(--accent)"><use href="#i-wrench"/></svg>Custom board v1 · in bring-up</span>
           <span class="rm-pill">Native iOS (TestFlight)</span>
         </div>
@@ -2518,9 +2510,8 @@ async function init() {
   const MARKERS = [
     { k: '1', name: 'Interior trunk', phase: 'Live', pos: [-1.85, 0.80, 0], live: true },
     { k: '2', name: 'Under rear bumper', phase: 'Phase 3', pos: [-2.44, 0.30, 0], color: 0xeeebe4 },
-    { k: '3', name: 'AVAS tap', phase: 'Phase 3/4', pos: [2.42, 0.58, 0], color: 0xb9b5ab },
-    { k: '4', name: 'Door panel', phase: 'Phase 4', pos: [0.70, 0.72, 0.86], color: 0x8a867c },
-    { k: '4', name: 'Door panel', phase: 'Phase 4', pos: [0.70, 0.72, -0.86], color: 0x8a867c },
+    { k: '3', name: 'Door panel', phase: 'Phase 4', pos: [0.70, 0.72, 0.86], color: 0x8a867c },
+    { k: '3', name: 'Door panel', phase: 'Phase 4', pos: [0.70, 0.72, -0.86], color: 0x8a867c },
     { k: 'u', name: 'Resoniq unit', phase: '', pos: [-1.98, 0.50, 0.46], unit: true },
   ];
   const ringGeo = new THREE.RingGeometry(0.115, 0.135, 48);
