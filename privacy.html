@@ -58,9 +58,8 @@ footer a{color:var(--mu);text-decoration:none;font-size:14px} footer a:hover{col
 <li><strong>On your phone</strong>, your sign-in is kept in the iPhone Keychain, on this device only, and never in backups.</li>
 <li><strong>Guest mode</strong> creates no account. It stores a random identifier on your phone and nothing else.</li>
 </ul>
-<p><strong>Deleting your account.</strong> In the app, open Settings → Account → Delete account and data. That deletes your account, your profile and any pending code from our servers, then erases your sign-in, settings, profiles, favorites and paired box from the phone. To stop using Sign in with Apple for Resoniq as well, open iPhone Settings → your name → Sign in with Apple.</p>
+<p><strong>Deleting your account.</strong> In the app, open Settings → Account → Delete account and data. That deletes your account, your profile and any pending code from our servers, then erases your sign-in, settings, profiles, favorites and paired box from the phone. If you signed in with Apple, deleting your account also tells Apple to stop Resoniq’s access to your Apple ID.</p>
 <!-- TODO(owner): say how long deleted accounts can linger in Supabase backups (depends on your Supabase plan's backup retention). -->
-<!-- TODO(owner): the app revokes the Apple sign-in token on deletion once the APPLE_* secrets are set in Supabase (backend/SETUP.md). After that, this paragraph can say so. -->
 
 <h2><span class="n">02</span>The app</h2>
 <ul>
