@@ -46,14 +46,13 @@ footer a{color:var(--mu);text-decoration:none;font-size:14px} footer a:hover{col
 <span class="mono">Last updated 29 November 2026</span>
 <h1>Privacy</h1>
 <p class="lead">Short version: if you make a Resoniq account, we keep your email address, your name if you share it, and how you signed in. Everything else stays on your phone or your Resoniq box. We don’t track you and we don’t sell anything about you. Here’s exactly what each part touches.</p>
-<!-- TODO(owner): add the legal name of the business that runs Resoniq and a contact email for privacy requests. -->
+<!-- TODO(owner): add the legal name of the business once it is registered. -->
 
 <h2><span class="n">01</span>Your account</h2>
 <ul>
 <li><strong>Signing in.</strong> You can sign in with Apple, Google, Facebook or your email address. We never get a password: Apple, Google or Facebook confirm who you are, and email sign-in uses a one-time code.</li>
 <li><strong>What we keep.</strong> Your account ID, your email address, which sign-in you used, the name and profile details the sign-in service shares (you can change the name in the app), and when your email was confirmed. If you pick “Hide my email” with Apple, we only ever see Apple’s relay address.</li>
-<li><strong>Where it’s kept.</strong> Accounts are stored with <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, a hosted database that encrypts data at rest and only accepts encrypted connections. Supabase’s sign-in service also keeps routine records such as when you signed in and from which IP address.</li>
-<!-- TODO(owner): state the Supabase project's region (setup guide says to pick a US region; confirm it). -->
+<li><strong>Where it’s kept.</strong> Accounts are stored with <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, a hosted database that encrypts data at rest and only accepts encrypted connections, in the United States (AWS us-east-1). Supabase’s sign-in service also keeps routine records such as when you signed in and from which IP address.</li>
 <li><strong>Confirmation codes.</strong> To check that an email address is yours, we send it a 6-digit code from <strong>verify@resoniqev.com</strong> through <a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend</a>, an email delivery service. That’s the only email the app sends. We never store the code itself, only a keyed hash of it (HMAC-SHA256 with a secret only our server has). A code stops working after 10 minutes, after 5 wrong tries, or once it’s used. Email sign-in codes are issued by Supabase’s sign-in service, which also stores a hash, not the code.</li>
 <li><strong>Facebook accounts without an email</strong> (made with a phone number): the app asks for an email address and saves it to your account only after you confirm it with a code.</li>
 <li><strong>On your phone</strong>, your sign-in is kept in the iPhone Keychain, on this device only, and never in backups.</li>
@@ -61,7 +60,7 @@ footer a{color:var(--mu);text-decoration:none;font-size:14px} footer a:hover{col
 </ul>
 <p><strong>Deleting your account.</strong> In the app, open Settings → Account → Delete account and data. That deletes your account, your profile and any pending code from our servers, then erases your sign-in, settings, profiles, favorites and paired box from the phone. To stop using Sign in with Apple for Resoniq as well, open iPhone Settings → your name → Sign in with Apple.</p>
 <!-- TODO(owner): say how long deleted accounts can linger in Supabase backups (depends on your Supabase plan's backup retention). -->
-<!-- TODO(owner): the app does not yet revoke the Apple sign-in token on deletion (SETUP.md "Before release"); Apple asks apps to. Update this paragraph once it does. -->
+<!-- TODO(owner): the app revokes the Apple sign-in token on deletion once the APPLE_* secrets are set in Supabase (backend/SETUP.md). After that, this paragraph can say so. -->
 
 <h2><span class="n">02</span>The app</h2>
 <ul>
@@ -88,7 +87,7 @@ footer a{color:var(--mu);text-decoration:none;font-size:14px} footer a:hover{col
 <p>Resoniq is made for drivers and isn’t aimed at children.</p>
 
 <h2><span class="n">06</span>Changes and contact</h2>
-<p>If this changes, we’ll update the date at the top. Questions, or deleting waitlist and form data: use the form on the <a href="/support">help page</a>. To delete your account, use the app (see section 01).</p>
+<p>If this changes, we’ll update the date at the top. Questions, or deleting waitlist and form data: email <a href="mailto:resoniqev@gmail.com">resoniqev@gmail.com</a> or use the form on the <a href="/support">help page</a>. To delete your account, use the app (see section 01).</p>
 </div></main>
 <footer><div class="wrap"><span class="mono">© 2026 Resoniq</span><span><a href="/">Home</a> &nbsp; <a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a> &nbsp; <a href="/support">Help</a></span></div></footer>
 </body>
