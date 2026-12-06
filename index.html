@@ -135,7 +135,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(12,12,11,.86);backdrop-fil
 
 /* Marquee strip */
 .marquee{margin-top:96px;background:var(--accent);color:var(--accent-ink);overflow:hidden;border-block:1px solid #000}
-.marquee-track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:marq 76s linear infinite}
 .marquee-track span{font-family:var(--display);text-transform:uppercase;font-size:28px;line-height:1;padding:16px 0;white-space:nowrap;display:flex;align-items:center}
 .marquee-track span::after{content:"";width:22px;height:22px;margin:0 26px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -586,10 +586,54 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
   .sim-vol-slider{width:80px}
   .marquee-track span{font-size:22px}
 }
+/* ── Signup everywhere: hero, waitlist, reminder bar. body.is-signed = joined on this device */
+.hero-signup{max-width:540px}
+.hero-signup .wl-form{flex-wrap:nowrap}
+.hero-signup .wl-input{min-width:0}
+.hero-signup .wl-input{background:var(--bg-2);border-color:var(--line-2);color:var(--tx)}
+.hero-signup .wl-input::placeholder{color:var(--mu)}
+.hero-signup .wl-input:focus{border-color:var(--accent);background:var(--bg-3)}
+.hero-signup .wl-btn{background:var(--accent);color:var(--accent-ink)}
+.signup-note{margin:10px 0 0;font-size:14px;color:var(--mu)}
+.signup-note b{color:var(--tx-2)}
+.signup-done{display:none;margin:0;font-weight:600;font-size:16px}
+body.is-signed .signup form,body.is-signed .signup .signup-note,body.is-signed .signup .wl-note{display:none}
+body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:block}
+.wl-success a{color:inherit}
+/* ── Demo videos under the hero photo */
+.demo{display:grid;grid-template-columns:minmax(0,.5625fr) minmax(0,1.7778fr);gap:16px;margin-top:40px}
+.demo-v{margin:0}
+.demo-v video{display:block;width:100%;height:auto;border-radius:var(--r);background:#000;border:1px solid var(--line)}
+.demo-v figcaption{display:flex;flex-direction:column;gap:4px;padding-top:12px}
+.demo-v figcaption .mono{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.demo-v figcaption b{font-weight:600;font-size:15px}
+@media (max-width:860px){.demo{grid-template-columns:1fr}.demo-tall{max-width:340px;width:100%;margin:0 auto}}
+/* ── Reminder bar: slides up after the hero, hides at the waitlist, after joining or closing */
+.remind{position:fixed;left:50%;bottom:16px;z-index:60;width:min(780px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:10px 8px 10px 18px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--r);box-shadow:0 14px 40px rgba(0,0,0,.55);transform:translate(-50%,160%);visibility:hidden;transition:transform .35s ease,visibility .35s}
+.remind.show{transform:translate(-50%,0);visibility:visible}
+.remind form{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.remind-txt{flex:1;min-width:0;font-size:14px;color:var(--tx-2)}
+.remind-txt b{color:var(--tx);font-weight:600}
+.remind-input{width:230px;height:38px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--bg);color:var(--tx);padding:0 12px;font-size:16px}
+.remind-input:focus{outline:none;border-color:var(--accent)}
+.remind .signup-done{flex:1;font-size:14px}
+.remind-x{flex:none;width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:var(--mu);cursor:pointer;border-radius:var(--r-sm)}
+.remind-x:hover{color:var(--tx)}
+@media (max-width:640px){.remind-txt{display:none}.remind-input{flex:1;width:auto;min-width:0}}
+@media (prefers-reduced-motion:reduce){.remind{transition:none}}
 </style>
 <noscript><style>.fade,.slide-l,.slide-r,.stagger{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+<div class="remind signup" id="remind" role="region" aria-label="Get notified when kits are ready">
+  <form data-src="reminder" onsubmit="joinWaitlist(event)">
+    <span class="remind-txt"><b>Get one email when kits ship.</b> 10% off for the list.</span>
+    <input class="remind-input" type="email" name="email" placeholder="you@email.com" required aria-label="Email address" autocomplete="email">
+    <button class="btn btn-primary btn-sm" type="submit">Notify me</button>
+  </form>
+  <p class="signup-done">You're on the list. Watch for an email from Resoniq when kits are ready.</p>
+  <button class="remind-x" type="button" aria-label="Close" onclick="closeRemind()"><svg class="i i-sm"><use href="#i-x"/></svg></button>
+</div>
 
 <!-- Icon sprite (Lucide, one weight throughout) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -634,7 +678,7 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
       <a href="#roadmap">Roadmap</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">Help</a>
-      <a href="#waitlist" class="nav-cta">Get early access</a>
+      <a href="#waitlist" class="nav-cta">Get notified</a>
     </div>
     <div class="nav-social">
       <a href="https://instagram.com/resoniq.ev" target="_blank" rel="noopener" aria-label="Resoniq on Instagram"><svg class="i"><use href="#i-ig"/></svg></a>
@@ -658,7 +702,7 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
     <a href="#roadmap">Roadmap</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">Help &amp; FAQ</a>
-    <a href="#waitlist" class="drawer-cta">Get early access</a>
+    <a href="#waitlist" class="drawer-cta">Get notified</a>
   </div>
   <div class="drawer-social">
     <a href="https://instagram.com/resoniq.ev" target="_blank" rel="noopener"><svg class="i i-sm"><use href="#i-ig"/></svg>Instagram</a>
@@ -674,17 +718,25 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
         <div class="hero-status mono"><span class="dot"></span>Now in development — Audi e-tron prototype</div>
         <h1>Your EV deserves <span class="hl">a voice.</span></h1>
         <p class="hero-tagline">Real engine sounds, synced to your throttle, your speed, your car.</p>
-        <div class="hero-actions">
-          <a href="#waitlist" class="btn btn-primary">Join the waitlist <svg class="i i-sm"><use href="#i-arrow"/></svg></a>
+        <div class="hero-signup signup">
+          <form class="wl-form" data-src="hero" onsubmit="joinWaitlist(event)">
+            <input class="wl-input" type="email" name="email" placeholder="you@email.com" required aria-label="Email address" autocomplete="email">
+            <button class="wl-btn" type="submit">Notify me</button>
+          </form>
+          <p class="signup-note">One email when kits are ready to order, with <b>10% off</b>. Occasional build news, never spam.</p>
+          <p class="signup-done">You're on the list. Watch for an email from Resoniq when kits are ready.</p>
+        </div>
+        <div class="hero-actions" style="margin-top:18px">
           <a href="#sound" class="btn btn-ghost"><svg class="i i-sm"><use href="#i-play"/></svg>Hear the engines</a>
+          <a href="#demo" class="btn btn-ghost"><svg class="i i-sm"><use href="#i-play"/></svg>Watch it run</a>
         </div>
       </div>
 
     </div>
 
     <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="75" data-suffix="ms">75ms</span></div><div class="hero-stat-lbl mono">Throttle sync</div></div>
-      <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="44" data-suffix="kHz">44kHz</span></div><div class="hero-stat-lbl mono">Audio quality</div></div>
+      <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="75" data-suffix="ms">75ms</span></div><div class="hero-stat-lbl mono">Pedal to sound</div></div>
+      <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="30" data-suffix="min">30min</span></div><div class="hero-stat-lbl mono">To install</div></div>
       <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="28" data-suffix="">28</span></div><div class="hero-stat-lbl mono">Engines</div></div>
       <div class="hero-stat"><div class="hero-stat-val">0<small>wires</small></div><div class="hero-stat-lbl mono">No cutting</div></div>
     </div>
@@ -693,27 +745,40 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
       <div class="car-frame">
         <img src="car-hero.jpg" alt="The prototype: a grey Audi e-tron, side profile, parked under cherry blossoms" width="1036" height="630">
         <span class="mk" style="left:84%;top:36%" title="Sound core">01</span>
-        <span class="mk" style="left:88%;top:62%" title="Exhaust layer">02</span>
+        <span class="mk" style="left:88%;top:62%" title="Outside speaker">02</span>
         <span class="mk" style="left:35%;top:55%" title="Vehicle sync">03</span>
         <span class="mk" style="left:8%;top:63%" title="Presence channel">04</span>
       </div>
       <figcaption class="car-cap">
-        <span class="mono">44.1kHz · 16-bit PCM · real-time OBD2 sync · real-time processing</span>
-        <span class="mono">Resoniq · active sound system · patent pending</span>
+        <span class="mono">28 engines · Plugs into OBD2 · Follows your throttle · Built for daily driving</span>
+        <span class="mono">Resoniq · active sound system</span>
       </figcaption>
       <div class="car-legend">
         <div class="lg"><span class="lg-n">01</span><div><h4>Sound core</h4><p>Active engine system</p></div></div>
-        <div class="lg"><span class="lg-n">02</span><div><h4>Exhaust layer</h4><p>External acoustic stage</p></div></div>
+        <div class="lg"><span class="lg-n">02</span><div><h4>Outside speaker</h4><p>Optional rear add-on</p></div></div>
         <div class="lg"><span class="lg-n">03</span><div><h4>Vehicle sync</h4><p>Real-time data link</p></div></div>
         <div class="lg"><span class="lg-n">04</span><div><h4>Presence channel</h4><p>Forward sound stage</p></div></div>
       </div>
     </figure>
+
+    <div class="demo fade" id="demo">
+      <figure class="demo-v demo-tall">
+        <video src="media/bench-demo.mp4" poster="media/bench-demo.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+        <figcaption><span class="mono">On the bench · real audio</span><b>The real box, driven from the app</b></figcaption>
+      </figure>
+      <figure class="demo-v">
+        <video src="media/inside-the-box.mp4" poster="media/inside-the-box.jpg" controls playsinline preload="none" width="1280" height="720"></video>
+        <figcaption><span class="mono">Inside the box · 3D render</span><b>Every part, taken apart and explained</b></figcaption>
+      </figure>
+    </div>
   </div>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>OBD2 in</span><span>Engine sound out</span><span>75 ms throttle sync</span><span>44.1 kHz</span><span>No cutting</span><span>Daily driven</span>
-      <span>OBD2 in</span><span>Engine sound out</span><span>75 ms throttle sync</span><span>44.1 kHz</span><span>No cutting</span><span>Daily driven</span>
+      <span>Plugs into your OBD2 port</span><span>28 engines built in</span><span>Follows your right foot</span><span>No wire cutting</span><span>Pops &amp; bangs</span><span>Daily driven</span>
+      <span>Plugs into your OBD2 port</span><span>28 engines built in</span><span>Follows your right foot</span><span>No wire cutting</span><span>Pops &amp; bangs</span><span>Daily driven</span>
+      <span>Plugs into your OBD2 port</span><span>28 engines built in</span><span>Follows your right foot</span><span>No wire cutting</span><span>Pops &amp; bangs</span><span>Daily driven</span>
+      <span>Plugs into your OBD2 port</span><span>28 engines built in</span><span>Follows your right foot</span><span>No wire cutting</span><span>Pops &amp; bangs</span><span>Daily driven</span>
     </div>
   </div>
 </header>
@@ -935,7 +1000,7 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
       <div class="sec-index"><b>05</b><span class="mono">Build log · updated Oct 2026</span></div>
       <div>
         <h2>From breadboard to custom hardware</h2>
-        <p class="lead">Resoniq started as a hand-wired prototype in one car. This year it became a custom board designed for small-batch production. Here's how that's going.</p>
+        <p class="lead">Resoniq is a small, independent project. It started as a hand-wired prototype in our own Audi e-tron, which still drives with it every day. This year it became a custom board designed for small-batch production. Here's how that's going.</p>
       </div>
     </div>
 
@@ -1018,39 +1083,38 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
       <div class="sec-index"><b>06</b><span class="mono">Compatibility</span></div>
       <div>
         <h2>Works with your EV</h2>
-        <p class="lead">Every modern EV has an OBD2 port. Resoniq plugs in and reads throttle and speed in real time. Here's what's running and what's rolling out next.</p>
+        <p class="lead">Resoniq plugs into your car's OBD2 port and reads throttle and speed. It's confirmed on the Audi e-tron. Every other car gets tested on a real car before we say it works.</p>
       </div>
     </div>
 
     <div class="vc fade">
       <div class="vc-col">
         <div class="vc-col-label"><span class="sdot sd-live"></span><span class="mono">Live now</span></div>
-        <div class="vc-car is-live"><span class="vc-cc">DE</span><div><div class="vc-car-name">Audi e-tron</div><div class="vc-car-sub">Gen 1 &amp; 2 · All variants<br>Daily driven &amp; tested</div></div></div>
+        <div class="vc-car is-live"><span class="vc-cc">DE</span><div><div class="vc-car-name">Audi e-tron</div><div class="vc-car-sub">Our own car<br>Tested every day</div></div></div>
       </div>
       <div class="vc-col">
-        <div class="vc-col-label"><span class="sdot sd-coming"></span><span class="mono">In testing</span></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Tesla Model 3</div><div class="vc-car-sub">RWD · Long Range · Perf</div></div></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Tesla Model Y</div><div class="vc-car-sub">All variants</div></div></div>
+        <div class="vc-col-label"><span class="sdot sd-coming"></span><span class="mono">Next to test</span></div>
         <div class="vc-car"><span class="vc-cc">DE</span><div><div class="vc-car-name">Porsche Taycan</div><div class="vc-car-sub">Taycan · 4S · Turbo</div></div></div>
-      </div>
-      <div class="vc-col">
-        <div class="vc-col-label"><span class="sdot sd-future" style="border-color:var(--tx-2)"></span><span class="mono">Coming up</span></div>
-        <div class="vc-car"><span class="vc-cc">DE</span><div><div class="vc-car-name">BMW i4 / iX</div><div class="vc-car-sub">eDrive35 · eDrive40 · M50</div></div></div>
         <div class="vc-car"><span class="vc-cc">KR</span><div><div class="vc-car-name">Hyundai Ioniq 5</div><div class="vc-car-sub">Standard · Long Range · N</div></div></div>
         <div class="vc-car"><span class="vc-cc">KR</span><div><div class="vc-car-name">Kia EV6</div><div class="vc-car-sub">RWD · AWD · GT</div></div></div>
+      </div>
+      <div class="vc-col">
+        <div class="vc-col-label"><span class="sdot sd-future" style="border-color:var(--tx-2)"></span><span class="mono">After that</span></div>
+        <div class="vc-car"><span class="vc-cc">DE</span><div><div class="vc-car-name">BMW i4 / iX</div><div class="vc-car-sub">eDrive35 · eDrive40 · M50</div></div></div>
+        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Ford Mustang Mach-E</div><div class="vc-car-sub">Select · Premium · GT</div></div></div>
+        <div class="vc-car"><span class="vc-cc">DE</span><div><div class="vc-car-name">Volkswagen ID.4</div><div class="vc-car-sub">Pro · Pro S · GTX</div></div></div>
         <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Rivian R1T / R1S</div><div class="vc-car-sub">Adventure · Performance</div></div></div>
       </div>
       <div class="vc-col">
-        <div class="vc-col-label"><span class="sdot sd-future"></span><span class="mono">On deck</span></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Ford Mustang Mach-E</div><div class="vc-car-sub">Select · Premium · GT</div></div></div>
-        <div class="vc-car"><span class="vc-cc">DE</span><div><div class="vc-car-name">Volkswagen ID.4</div><div class="vc-car-sub">Pro · Pro S · GTX</div></div></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Chevy Blazer EV</div><div class="vc-car-sub">LT · RS · SS</div></div></div>
+        <div class="vc-col-label"><span class="sdot sd-future"></span><span class="mono">Later</span></div>
+        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Tesla Model 3 / Y</div><div class="vc-car-sub">No standard OBD2 port:<br>needs an adapter cable</div></div></div>
         <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Lucid Air</div><div class="vc-car-sub">Pure · Touring · Grand Touring</div></div></div>
+        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Chevy Blazer EV</div><div class="vc-car-sub">LT · RS · SS</div></div></div>
         <div class="vc-car"><span class="vc-cc">SE</span><div><div class="vc-car-name">Polestar 2</div><div class="vc-car-sub">Single · Dual Motor</div></div></div>
       </div>
     </div>
 
-    <div class="vc-note"><svg class="i"><use href="#i-plug"/></svg><span>Any EV with an OBD2 port can run Resoniq. The list above reflects vehicles that have been hands-on tested or are actively being validated. <a href="#waitlist">Tell us what you drive</a>.</span></div>
+    <div class="vc-note"><svg class="i"><use href="#i-plug"/></svg><span>Cars share throttle and speed in different ways, so each one is tested before it's listed as live. <a href="#waitlist">Tell us what you drive</a> when you join the waitlist, and we'll email you when your car is confirmed.</span></div>
   </div>
 </section>
 
@@ -1180,7 +1244,7 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
 
       <div class="faq-list">
         <details class="faq-item"><summary>What vehicles does Resoniq work with?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body">Any electric vehicle with an OBD2 port, which covers virtually every EV made after 2008. Resoniq uses the standard OBD2 throttle and speed readings and learns each car's pedal range and acceleration on its own, so it's designed to work without any per-car setup. The prototype is daily-driven and tested on an Audi e-tron; more cars will be tested before launch.</div></details>
+          <div class="faq-body">Right now, the Audi e-tron: it's the car Resoniq is built in and driven with every day. Resoniq reads throttle and speed through the OBD2 port, and EVs don't all share those the same way, so every other model gets tested on a real car before we call it supported. Tesla Model 3 and Y don't have a standard OBD2 port and will need an adapter cable. <a href="#waitlist">Tell us what you drive</a> when you join the waitlist, and we'll email you when your car is confirmed.</div></details>
         <details class="faq-item"><summary>Will this void my car's warranty?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">It's designed not to. Resoniq connects to your OBD2 port in <strong>read-only mode</strong>: it only reads throttle and speed data, the same way a scan tool or diagnostic app does, and never changes any settings. Nothing in your car's software or hardware is modified, and it unplugs in seconds.</div></details>
         <details class="faq-item"><summary>How does the startup sound work?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
@@ -1196,6 +1260,16 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
           <div class="faq-body">We're in active prototype phase, and the system runs on a real Audi e-tron every day. Production kits are targeted for Phase 4 of the roadmap, the commercial kit. <a href="#waitlist">Join the waitlist</a> to get 10% off your kit at launch and first access when units are ready.</div></details>
         <details class="faq-item"><summary>Is there a warranty? Can I return it?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">Yes. Every kit and add-on has a 1-year warranty against faults, and you can return it within 30 days of delivery for a full refund, even after trying it in your car. The details are in the <a href="/terms">terms</a>.</div></details>
+        <details class="faq-item"><summary>Is it street legal?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body">Inside the car, Resoniq is a sound system like your stereo. Sound outside the car is regulated where you drive, and many cities limit how far away a car's sound system can be heard. Resoniq starts in street mode, which caps the volume, holds back the pops, and has its own lower limit for the outside speaker. You're responsible for using it legally where you live. Resoniq is a separate system, so it never changes or turns off your car's own pedestrian warning sound.</div></details>
+        <details class="faq-item"><summary>Will it drain my 12V battery?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body">It shouldn't. When the car turns off, Resoniq goes quiet, and a few minutes later it goes to sleep. On most cars the 12V socket turns off with the car anyway. The OBD2 dongle stays plugged in and draws very little, but if you're parking for weeks, unplugging it is the safe move.</div></details>
+        <details class="faq-item"><summary>Do I need my phone open while I drive?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body">No. The box talks to the OBD2 dongle by itself over Bluetooth. You use the app to set it up, pick an engine and change settings. After that, get in and drive.</div></details>
+        <details class="faq-item"><summary>What's in the box?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body">The Interior Kit has the Resoniq box with its built-in amplifier, the interior speaker and mount, the Bluetooth OBD2 dongle it's tested with, and a 12V socket plug with a built-in fuse. The Exterior Add-on adds a weather-sealed speaker for under the rear bumper.</div></details>
+        <details class="faq-item"><summary>How do updates work?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body">New firmware and new engines come through the iPhone app, over the air. Updates are signed, so the box only accepts official Resoniq software, and your settings stay as they are.</div></details>
       </div>
     </div>
   </div>
@@ -1206,17 +1280,18 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
   <div class="wrap">
     <div class="waitlist fade">
       <div>
-        <span class="mono">10 · Early access</span>
-        <h2>Be first in line</h2>
-        <p>Resoniq is in active development. Join the waitlist to get <strong>10% off</strong> your kit at launch, hear new engines early, and follow the build.</p>
+        <span class="mono">10 · Waitlist</span>
+        <h2>Get notified</h2>
+        <p>Leave your email and we'll tell you when kits are ready to order, with <strong>10% off</strong> for being on the list. Add your car and we'll also tell you when it's confirmed.</p>
       </div>
-      <div>
-        <form class="wl-form" id="wl-form" onsubmit="submitWaitlist(event)">
-          <input class="wl-input" type="email" name="email" placeholder="you@email.com" id="wl-email" required aria-label="Email address">
-          <button class="wl-btn" type="submit" id="wl-btn">Get early access</button>
+      <div class="signup">
+        <form class="wl-form" id="wl-form" data-src="waitlist" onsubmit="joinWaitlist(event)">
+          <input class="wl-input" type="email" name="email" placeholder="you@email.com" id="wl-email" required aria-label="Email address" autocomplete="email">
+          <input class="wl-input" type="text" name="car" placeholder="Your car (optional)" aria-label="Your car, optional" maxlength="80">
+          <button class="wl-btn" type="submit" id="wl-btn">Notify me</button>
         </form>
-        <div class="wl-note">No spam. Just build updates and your early-access invite when it's ready.</div>
-        <div class="wl-success" id="wl-success">You're on the list. We'll email you when your invite is ready.</div>
+        <div class="wl-note">Occasional build news, never spam. Reply to any email to leave the list.</div>
+        <div class="wl-success" id="wl-success">You're on the list. Watch for an email from Resoniq when kits are ready. Want to see it sooner? Follow the build on <a href="https://instagram.com/resoniq.ev" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.tiktok.com/@resoniq.ev" target="_blank" rel="noopener">TikTok</a>.</div>
       </div>
     </div>
   </div>
@@ -1453,44 +1528,55 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
     drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
   })();
 
-  // Waitlist form
-  async function submitWaitlist(e) {
+  // Waitlist: hero, waitlist section and reminder bar all post here. Joined state is
+  // remembered on this device so the forms show "You're on the list" instead.
+  const WL_KEY = 'rq_waitlist';
+  const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+                  set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+  if (store.get(WL_KEY)) document.body.classList.add('is-signed');
+
+  async function joinWaitlist(e) {
     e.preventDefault();
-    const email = document.getElementById('wl-email').value;
-    const btn   = document.getElementById('wl-btn');
-
-    if (!email || !email.includes('@')) {
-      document.getElementById('wl-email').style.borderColor = '#140A05';
-      return;
-    }
-
-    // Loading state
-    btn.textContent = 'Sending…';
-    btn.disabled = true;
-    btn.style.opacity = '0.7';
-
+    const f = e.target, btn = f.querySelector('button[type=submit]');
+    const email = f.email.value.trim();
+    if (!email.includes('@')) { f.email.focus(); return; }
+    const data = { email, source: f.dataset.src, _subject: 'Resoniq waitlist' };
+    if (f.car && f.car.value.trim()) data.car = f.car.value.trim();
+    const label = btn.textContent;
+    btn.textContent = 'Sending…'; btn.disabled = true; btn.style.opacity = '0.7';
     try {
       const res = await fetch('https://formspree.io/f/mbdedgkz', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body:    JSON.stringify({ email })
+        body:    JSON.stringify(data)
       });
-
-      if (res.ok) {
-        document.getElementById('wl-form').style.display = 'none';
-        document.querySelector('.wl-note').style.display = 'none';
-        document.getElementById('wl-success').style.display = 'block';
-      } else {
-        btn.textContent = "Didn't send. Try again";
-        btn.disabled = false;
-        btn.style.opacity = '1';
-      }
+      if (!res.ok) throw new Error(res.status);
+      store.set(WL_KEY, '1');
+      document.body.classList.add('is-signed');
+      if (f.closest('#remind')) setTimeout(() => remind.classList.remove('show'), 4000);
     } catch {
       btn.textContent = "Didn't send. Try again";
-      btn.disabled = false;
-      btn.style.opacity = '1';
+    } finally {
+      btn.disabled = false; btn.style.opacity = '1';
+      if (btn.textContent === 'Sending…') btn.textContent = label;
     }
   }
+
+  // Reminder bar: shows once the hero is scrolled past, hides while the waitlist
+  // section is on screen. Closing it keeps it away for 7 days.
+  const remind = document.getElementById('remind');
+  const REMIND_KEY = 'rq_remind_closed';
+  function closeRemind() { remind.dataset.closed = '1'; remind.classList.remove('show'); store.set(REMIND_KEY, String(Date.now())); }
+  (() => {
+    const closedAt = +store.get(REMIND_KEY) || 0;
+    if (store.get(WL_KEY) || Date.now() - closedAt < 7 * 864e5) return;
+    let pastHero = false, atWaitlist = false;
+    const update = () => remind.classList.toggle('show', pastHero && !atWaitlist && !document.body.classList.contains('is-signed') && !remind.dataset.closed);
+    new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; update(); })
+      .observe(document.querySelector('.hero-signup'));
+    new IntersectionObserver(([en]) => { atWaitlist = en.isIntersecting; update(); })
+      .observe(document.getElementById('waitlist'));
+  })();
 
   // FAQ question form
   async function submitQuestion(e) {
