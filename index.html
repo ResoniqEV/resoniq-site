@@ -374,6 +374,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px s
 .vc-cc{font-family:var(--mono);font-size:10px;color:var(--mu);border:1px solid var(--line-2);border-radius:4px;height:22px;display:grid;place-items:center;margin-top:1px}
 .vc-car-name{font-weight:600;font-size:15px}
 .vc-car-sub{font-size:13px;color:var(--mu)}
+@media (min-width:861px){.vc.vc-2{grid-template-columns:1fr 2fr}}
 .vc-car.is-live .vc-cc{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .vc-note{display:flex;gap:14px;align-items:flex-start;margin-top:24px;color:var(--mu);font-size:15px}
 .vc-note .i{color:var(--accent);margin-top:2px}
@@ -601,13 +602,13 @@ body.is-signed .signup form,body.is-signed .signup .signup-note,body.is-signed .
 body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:block}
 .wl-success a{color:inherit}
 /* ── Demo videos under the hero photo */
-.demo{display:grid;grid-template-columns:minmax(0,.5625fr) minmax(0,1.7778fr);gap:16px;margin-top:40px}
+.demo{display:grid;grid-template-columns:minmax(0,360px);justify-content:center;margin-top:40px}
 .demo-v{margin:0}
 .demo-v video{display:block;width:100%;height:auto;border-radius:var(--r);background:#000;border:1px solid var(--line)}
 .demo-v figcaption{display:flex;flex-direction:column;gap:4px;padding-top:12px}
 .demo-v figcaption .mono{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .demo-v figcaption b{font-weight:600;font-size:15px}
-@media (max-width:860px){.demo{grid-template-columns:1fr}.demo-tall{max-width:340px;width:100%;margin:0 auto}}
+@media (max-width:560px){.demo{grid-template-columns:minmax(0,320px)}}
 /* ── Reminder bar: slides up after the hero, hides at the waitlist, after joining or closing */
 .remind{position:fixed;left:50%;bottom:16px;z-index:60;width:min(780px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:10px 8px 10px 18px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--r);box-shadow:0 14px 40px rgba(0,0,0,.55);transform:translate(-50%,160%);visibility:hidden;transition:transform .35s ease,visibility .35s}
 .remind.show{transform:translate(-50%,0);visibility:visible}
@@ -755,7 +756,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
       </figcaption>
       <div class="car-legend">
         <div class="lg"><span class="lg-n">01</span><div><h4>Sound core</h4><p>Active engine system</p></div></div>
-        <div class="lg"><span class="lg-n">02</span><div><h4>Outside speaker</h4><p>Optional rear add-on</p></div></div>
+        <div class="lg"><span class="lg-n">02</span><div><h4>Outside speaker</h4><p>Still being decided</p></div></div>
         <div class="lg"><span class="lg-n">03</span><div><h4>Vehicle sync</h4><p>Real-time data link</p></div></div>
         <div class="lg"><span class="lg-n">04</span><div><h4>Presence channel</h4><p>Forward sound stage</p></div></div>
       </div>
@@ -765,10 +766,6 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
       <figure class="demo-v demo-tall">
         <video src="media/bench-demo.mp4" poster="media/bench-demo.jpg" controls playsinline preload="none" width="720" height="1280"></video>
         <figcaption><span class="mono">On the bench · real audio</span><b>The real box, driven from the app</b></figcaption>
-      </figure>
-      <figure class="demo-v">
-        <video src="media/inside-the-box.mp4" poster="media/inside-the-box.jpg" controls playsinline preload="none" width="1280" height="720"></video>
-        <figcaption><span class="mono">Inside the box · 3D render</span><b>Every part, taken apart and explained</b></figcaption>
       </figure>
     </div>
   </div>
@@ -931,7 +928,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
 
     <div class="g2 stagger spk-cards">
       <div class="card" data-spk="1"><span class="tag live">1 · Live now</span><h3>Interior Trunk Speaker</h3><p>Single coaxial in the trunk, diffused through the rear shelf. Fills the cabin with engine character you feel in the seat. This is the core of the Resoniq experience.</p></div>
-      <div class="card" data-spk="2"><span class="tag">2 · Phase 3</span><h3>Under Rear Bumper</h3><p>A weather-sealed external speaker mounted under the rear bumper simulates an exhaust note, audible outside the car and through open windows. Crackle sounds project outward for full effect.</p></div>
+      <div class="card" data-spk="2"><span class="tag">2 · Still deciding</span><h3>Under Rear Bumper</h3><p>An idea we're still deciding on: a weather-sealed speaker under the rear bumper, so the engine sound carries outside the car and through open windows.</p></div>
     </div>
     
   </div>
@@ -1083,38 +1080,22 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
       <div class="sec-index"><b>06</b><span class="mono">Compatibility</span></div>
       <div>
         <h2>Works with your EV</h2>
-        <p class="lead">Resoniq plugs into your car's OBD2 port and reads throttle and speed. It's confirmed on the Audi e-tron. Every other car gets tested on a real car before we say it works.</p>
+        <p class="lead">Resoniq plugs into your car's OBD2 port and reads throttle and speed. Right now it's being developed on one car, an Audi e-tron. Other cars come after launch, each tested on a real car first.</p>
       </div>
     </div>
 
-    <div class="vc fade">
+    <div class="vc vc-2 fade">
       <div class="vc-col">
-        <div class="vc-col-label"><span class="sdot sd-live"></span><span class="mono">Live now</span></div>
-        <div class="vc-car is-live"><span class="vc-cc">DE</span><div><div class="vc-car-name">Audi e-tron</div><div class="vc-car-sub">Our own car<br>Tested every day</div></div></div>
+        <div class="vc-col-label"><span class="sdot sd-coming"></span><span class="mono">In development</span></div>
+        <div class="vc-car is-live"><span class="vc-cc">DE</span><div><div class="vc-car-name">Audi e-tron</div><div class="vc-car-sub">Our own car<br>Driven with it every day</div></div></div>
       </div>
       <div class="vc-col">
-        <div class="vc-col-label"><span class="sdot sd-coming"></span><span class="mono">Next to test</span></div>
-        <div class="vc-car"><span class="vc-cc">DE</span><div><div class="vc-car-name">Porsche Taycan</div><div class="vc-car-sub">Taycan · 4S · Turbo</div></div></div>
-        <div class="vc-car"><span class="vc-cc">KR</span><div><div class="vc-car-name">Hyundai Ioniq 5</div><div class="vc-car-sub">Standard · Long Range · N</div></div></div>
-        <div class="vc-car"><span class="vc-cc">KR</span><div><div class="vc-car-name">Kia EV6</div><div class="vc-car-sub">RWD · AWD · GT</div></div></div>
-      </div>
-      <div class="vc-col">
-        <div class="vc-col-label"><span class="sdot sd-future" style="border-color:var(--tx-2)"></span><span class="mono">After that</span></div>
-        <div class="vc-car"><span class="vc-cc">DE</span><div><div class="vc-car-name">BMW i4 / iX</div><div class="vc-car-sub">eDrive35 · eDrive40 · M50</div></div></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Ford Mustang Mach-E</div><div class="vc-car-sub">Select · Premium · GT</div></div></div>
-        <div class="vc-car"><span class="vc-cc">DE</span><div><div class="vc-car-name">Volkswagen ID.4</div><div class="vc-car-sub">Pro · Pro S · GTX</div></div></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Rivian R1T / R1S</div><div class="vc-car-sub">Adventure · Performance</div></div></div>
-      </div>
-      <div class="vc-col">
-        <div class="vc-col-label"><span class="sdot sd-future"></span><span class="mono">Later</span></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Tesla Model 3 / Y</div><div class="vc-car-sub">No standard OBD2 port:<br>needs an adapter cable</div></div></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Lucid Air</div><div class="vc-car-sub">Pure · Touring · Grand Touring</div></div></div>
-        <div class="vc-car"><span class="vc-cc">US</span><div><div class="vc-car-name">Chevy Blazer EV</div><div class="vc-car-sub">LT · RS · SS</div></div></div>
-        <div class="vc-car"><span class="vc-cc">SE</span><div><div class="vc-car-name">Polestar 2</div><div class="vc-car-sub">Single · Dual Motor</div></div></div>
+        <div class="vc-col-label"><span class="sdot sd-future"></span><span class="mono">Your car next?</span></div>
+        <div class="vc-car"><span class="vc-cc">EV</span><div><div class="vc-car-name">Every other EV</div><div class="vc-car-sub">Not tested yet. Tesla Model 3 and Y have no standard OBD2 port and will need an adapter cable.</div></div></div>
       </div>
     </div>
 
-    <div class="vc-note"><svg class="i"><use href="#i-plug"/></svg><span>Cars share throttle and speed in different ways, so each one is tested before it's listed as live. <a href="#waitlist">Tell us what you drive</a> when you join the waitlist, and we'll email you when your car is confirmed.</span></div>
+    <div class="vc-note"><svg class="i"><use href="#i-plug"/></svg><span>Cars share throttle and speed in different ways, so each one is tested before it's listed. <a href="#waitlist">Tell us what you drive</a> when you join the waitlist. The cars people ask for most get tested first, and we'll email you when yours is confirmed.</span></div>
   </div>
 </section>
 
@@ -1177,14 +1158,14 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
       <div class="sec-index"><b>08</b><span class="mono">Pricing</span></div>
       <div>
         <h2>One kit. The full experience.</h2>
-        <p class="lead">Start with the inside and add the outside any time. Free US shipping, a 1-year warranty and 30-day returns. Waitlist members get <strong>10% off</strong> at launch.</p>
+        <p class="lead">The Interior Kit is the full experience inside your car. An outside speaker is still being decided. Free US shipping, a 1-year warranty and 30-day returns. Waitlist members get <strong>10% off</strong> at launch.</p>
       </div>
     </div>
 
     <div class="pricing fade">
       <div class="price-card feat">
         <div class="price-top"><div class="price-name">Interior Kit</div><span class="tag live">Waitlist · 10% off</span></div>
-        <div class="price-val">$399 <span>/ kit</span></div>
+        <div class="price-val">$499 <span>/ kit</span></div>
         <div class="price-desc">Plugs into your 12V socket · About 30 minutes to install · Join the waitlist for <strong>10% off</strong> at launch</div>
         <ul class="price-list">
           <li><svg class="i"><use href="#i-check"/></svg>Resoniq box with built-in 2-channel amp</li>
@@ -1194,20 +1175,19 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
           <li><svg class="i"><use href="#i-check"/></svg>28 engines + pops &amp; bangs</li>
           <li><svg class="i"><use href="#i-check"/></svg>Native iPhone app</li>
           <li><svg class="i"><use href="#i-check"/></svg>Over-the-air firmware updates</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Outside-speaker ready</li>
         </ul>
-        <div class="price-foot"><strong>Exterior Add-on, $79:</strong> a weather-sealed speaker for under the rear bumper. It plugs into the box's spare channel and turns on in the app, so you can add it any time.</div>
+        <div class="price-foot">Optional hardwire cable (fuse tap) for a permanent install: $15. <strong>Sound Pass</strong> extra engine packs are coming after launch.</div>
       </div>
       <div class="price-card">
-        <div class="price-top"><div class="price-name">Complete Kit</div><span class="tag">Save $19</span></div>
-        <div class="price-val">$459</div>
-        <div class="price-desc">Interior Kit + Exterior Add-on in one box</div>
+        <div class="price-top"><div class="price-name">Complete Kit</div><span class="tag">Still deciding</span></div>
+        <div class="price-val">TBD</div>
+        <div class="price-desc">The Interior Kit plus an outside speaker. We haven't decided yet whether to offer it.</div>
         <ul class="price-list">
           <li><svg class="i"><use href="#i-check"/></svg>Everything in the Interior Kit</li>
           <li><svg class="i"><use href="#i-check"/></svg>Weather-sealed rear bumper speaker</li>
           <li><svg class="i"><use href="#i-check"/></svg>Separate street-mode limit outside</li>
         </ul>
-        <div class="price-foot">Optional hardwire cable (fuse tap) for a permanent install: $15. <strong>Sound Pass</strong> extra engine packs are coming after launch.</div>
+        <div class="price-foot">Want an outside speaker? Say so when you join the waitlist. It helps us decide.</div>
       </div>
     </div>
   </div>
@@ -1244,7 +1224,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
 
       <div class="faq-list">
         <details class="faq-item"><summary>What vehicles does Resoniq work with?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body">Right now, the Audi e-tron: it's the car Resoniq is built in and driven with every day. Resoniq reads throttle and speed through the OBD2 port, and EVs don't all share those the same way, so every other model gets tested on a real car before we call it supported. Tesla Model 3 and Y don't have a standard OBD2 port and will need an adapter cable. <a href="#waitlist">Tell us what you drive</a> when you join the waitlist, and we'll email you when your car is confirmed.</div></details>
+          <div class="faq-body">Right now, only the Audi e-tron: it's the car Resoniq is being developed in, and it's driven with it every day. Resoniq reads throttle and speed through the OBD2 port, and EVs don't all share those the same way, so every other model gets tested on a real car before we call it supported. Tesla Model 3 and Y don't have a standard OBD2 port and will need an adapter cable. <a href="#waitlist">Tell us what you drive</a> when you join the waitlist, and we'll email you when your car is confirmed.</div></details>
         <details class="faq-item"><summary>Will this void my car's warranty?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">It's designed not to. Resoniq connects to your OBD2 port in <strong>read-only mode</strong>: it only reads throttle and speed data, the same way a scan tool or diagnostic app does, and never changes any settings. Nothing in your car's software or hardware is modified, and it unplugs in seconds.</div></details>
         <details class="faq-item"><summary>How does the startup sound work?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
@@ -1255,11 +1235,11 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
           <div class="faq-body">Nine engines from the <a href="#sound">Resoniq Engine Synth</a>: 4.0 V8 Screamer, 5.0 V10 Super Sedan, 3.0 Twin-Turbo Six, 2.5 Turbo Five, 4.0 Flat-Six Track, 2.9 Biturbo V6, 7.0 Pushrod V8, 6.2 Supercharged V8 and 3.0 Twin-Turbo Six (JDM). Each is generated live from the engine's firing order and exhaust, so it follows your revs exactly. They're development sounds still being tuned, and more are coming soon. You can also <a href="#sound">suggest an engine</a>, and the most-requested ones get built first.</div></details>
         
         <details class="faq-item"><summary>How do I install the hardware?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body">About 30 minutes for the Interior Kit. Plug the Bluetooth OBD2 dongle into the OBD2 port, put the box in the trunk, plug it into a 12V socket and connect the interior speaker, then pair it in the Resoniq app. The Exterior Add-on is one more speaker wire. Prefer a permanent install? The optional hardwire cable uses a fuse tap instead. The full steps and safety list are in the <a href="/install">install guide</a>.</div></details>
+          <div class="faq-body">About 30 minutes for the Interior Kit. Plug the Bluetooth OBD2 dongle into the OBD2 port, put the box in the trunk, plug it into a 12V socket and connect the interior speaker, then pair it in the Resoniq app. Prefer a permanent install? The optional hardwire cable uses a fuse tap instead. The full steps and safety list are in the <a href="/install">install guide</a>.</div></details>
         <details class="faq-item"><summary>When can I actually buy one?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">We're in active prototype phase, and the system runs on a real Audi e-tron every day. Production kits are targeted for Phase 4 of the roadmap, the commercial kit. <a href="#waitlist">Join the waitlist</a> to get 10% off your kit at launch and first access when units are ready.</div></details>
         <details class="faq-item"><summary>Is there a warranty? Can I return it?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body">Yes. Every kit and add-on has a 1-year warranty against faults, and you can return it within 30 days of delivery for a full refund, even after trying it in your car. The details are in the <a href="/terms">terms</a>.</div></details>
+          <div class="faq-body">Yes. Every kit has a 1-year warranty against faults, and you can return it within 30 days of delivery for a full refund, even after trying it in your car. The details are in the <a href="/terms">terms</a>.</div></details>
         <details class="faq-item"><summary>Is it street legal?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">Inside the car, Resoniq is a sound system like your stereo. Sound outside the car is regulated where you drive, and many cities limit how far away a car's sound system can be heard. Resoniq starts in street mode, which caps the volume, holds back the pops, and has its own lower limit for the outside speaker. You're responsible for using it legally where you live. Resoniq is a separate system, so it never changes or turns off your car's own pedestrian warning sound.</div></details>
         <details class="faq-item"><summary>Will it drain my 12V battery?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
@@ -1267,7 +1247,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
         <details class="faq-item"><summary>Do I need my phone open while I drive?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">No. The box talks to the OBD2 dongle by itself over Bluetooth. You use the app to set it up, pick an engine and change settings. After that, get in and drive.</div></details>
         <details class="faq-item"><summary>What's in the box?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body">The Interior Kit has the Resoniq box with its built-in amplifier, the interior speaker and mount, the Bluetooth OBD2 dongle it's tested with, and a 12V socket plug with a built-in fuse. The Exterior Add-on adds a weather-sealed speaker for under the rear bumper.</div></details>
+          <div class="faq-body">The Interior Kit has the Resoniq box with its built-in amplifier, the interior speaker and mount, the Bluetooth OBD2 dongle it's tested with, and a 12V socket plug with a built-in fuse. An outside speaker for under the rear bumper is still being decided.</div></details>
         <details class="faq-item"><summary>How do updates work?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">New firmware and new engines come through the iPhone app, over the air. Updates are signed, so the box only accepts official Resoniq software, and your settings stay as they are.</div></details>
       </div>
