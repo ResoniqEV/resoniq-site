@@ -534,9 +534,20 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
 .syn-card .syn-eng{font-size:14px;color:var(--tx-2)}
 .syn-card .syn-tag{font-size:14px;color:var(--tx);margin-top:6px}
 .syn-fp{display:block;width:100%;height:40px;margin-top:14px}
+.syn-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 18px}
+.syn-fgroup{display:flex;flex-wrap:wrap;gap:6px}
+.syn-chip{font:inherit;font-size:13px;color:var(--tx-2);background:var(--bg-2);border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.syn-chip:hover{color:var(--tx);border-color:var(--mu)}
+.syn-chip.on{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.syn-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.syn-count{margin-left:auto;font-size:11px}
+.syn-more-row{display:flex;justify-content:center;margin-top:16px}
+.syn-more-row[hidden]{display:none}
+.syn-card[hidden]{display:none}
+.syn-empty{grid-column:1/-1;color:var(--mu);font-size:14px;padding:18px 0}
 .syn-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mu)}
 .syn-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
-@media (max-width:560px){.syn-seg span{display:none}.syn-player{top:68px;padding:14px}}
+@media (max-width:560px){.syn-seg span{display:none}.syn-player{top:68px;padding:14px}.syn-pinfo .mono{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.syn-ptime{max-width:34%;text-align:right}.syn-pname{white-space:normal;line-height:1.25}}
 
 @media (max-width:1080px){
   .nav-links,.nav-social{display:none}
@@ -815,7 +826,17 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
       </div>
     </div>
 
+    <div class="syn-filters" id="syn-filters">
+      <div class="syn-fgroup" role="group" aria-label="Filter by region" data-key="r">
+        <button type="button" class="syn-chip on" data-v="" aria-pressed="true">All regions</button><button type="button" class="syn-chip" data-v="Germany" aria-pressed="false">Germany</button><button type="button" class="syn-chip" data-v="Italy" aria-pressed="false">Italy</button><button type="button" class="syn-chip" data-v="USA" aria-pressed="false">USA</button><button type="button" class="syn-chip" data-v="Japan" aria-pressed="false">Japan</button>
+      </div>
+      <div class="syn-fgroup" role="group" aria-label="Filter by engine layout" data-key="g">
+        <button type="button" class="syn-chip on" data-v="" aria-pressed="true">All layouts</button><button type="button" class="syn-chip" data-v="4 &amp; 5-cyl" aria-pressed="false">4 &amp; 5-cyl</button><button type="button" class="syn-chip" data-v="6-cyl" aria-pressed="false">6-cyl</button><button type="button" class="syn-chip" data-v="V8" aria-pressed="false">V8</button><button type="button" class="syn-chip" data-v="V10 &amp; V12" aria-pressed="false">V10 &amp; V12</button><button type="button" class="syn-chip" data-v="Rotary" aria-pressed="false">Rotary</button>
+      </div>
+      <span class="syn-count mono" id="syn-count" aria-live="polite"></span>
+    </div>
     <div class="profiles syn-grid fade" id="syn-grid"></div>
+    <div class="syn-more-row"><button type="button" class="btn btn-ghost syn-more" id="syn-more">Show all 28 engines</button></div>
     <div class="syn-legend"><span><i style="background:var(--tx-2)"></i>Engine orders: the even firing pulses</span><span><i style="background:var(--accent)"></i>Half orders: uneven pulses (burble, warble, rumble)</span></div>
 
     <div class="suggest">
@@ -825,7 +846,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
       </div>
       <div>
         <form id="suggest-form" class="field-row" onsubmit="submitSuggestion(event)">
-          <input id="suggest-input" class="field" type="text" placeholder="A flat-plane V8, a rotary, a V12…" maxlength="120" required aria-label="Engine you'd like to hear">
+          <input id="suggest-input" class="field" type="text" placeholder="A straight-eight, a W12, a diesel…" maxlength="120" required aria-label="Engine you'd like to hear">
           <button type="submit" id="suggest-btn" class="btn btn-primary">Send it</button>
         </form>
         <div id="suggest-success" class="ok-msg"><svg class="i"><use href="#i-check"/></svg>Got it. The most-asked-for engines get built first.</div>
@@ -1237,7 +1258,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
         <details class="faq-item"><summary>How loud does it get? Can I control the volume?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">Completely adjustable from the app. The speaker lives in the trunk and fills the cabin through the rear shelf. Most people run it between 40–70%, present enough to feel but not overwhelming. You can also tweak bass and treble independently, and mute it in one tap if you want silence.</div></details>
         <details class="faq-item"><summary>What engine sounds are available right now?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body">28 engines from the <a href="#sound">Resoniq Engine Synth</a>, from turbo fours and flat-sixes to V10s and V12s. You can hear nine of them on this page: 4.0 V8 Screamer, 5.0 V10 Super Sedan, 3.0 Twin-Turbo Six, 2.5 Turbo Five, 4.0 Flat-Six Track, 2.9 Biturbo V6, 7.0 Pushrod V8, 6.2 Supercharged V8 and 3.0 Twin-Turbo Six (JDM). Each is generated live from the engine's firing order and exhaust, so it follows your revs exactly. They're development sounds still being tuned, and more are coming soon. You can also <a href="#sound">suggest an engine</a>, and the most-requested ones get built first.</div></details>
+          <div class="faq-body">28 engines from the <a href="#sound">Resoniq Engine Synth</a>, from turbo fours and flat-sixes to V10s and V12s. You can hear every one of them on this page, filtered by region and engine layout. Each is generated live from the engine's firing order and exhaust, so it follows your revs exactly. They're development sounds still being tuned, and more are coming soon. You can also <a href="#sound">suggest an engine</a>, and the most-requested ones get built first.</div></details>
         
         <details class="faq-item"><summary>How do I install the hardware?<svg class="faq-chevron i"><use href="#i-chev"/></svg></summary>
           <div class="faq-body">About 30 minutes for the Interior Kit. Plug the Bluetooth OBD2 dongle into the OBD2 port, put the box in the trunk, plug it into a 12V socket and connect the interior speaker, then pair it in the Resoniq app. Prefer a permanent install? The optional hardwire cable uses a fuse tap instead. The full steps and safety list are in the <a href="/install">install guide</a>.</div></details>
@@ -2345,7 +2366,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
 <script>
 /* ── Resoniq Engine Synth player ── */
 (function(){
-  const CARS = [{"n": "4.0 V8 Screamer", "e": "4.0L V8 NA", "r": "Germany", "f": "V8", "red": 8400, "idle": 800, "t": "A V8 that revs like a race engine", "fp": [-36, -36, -7, -28, -10, -34, -25, 0, -25, -36, -2, -28, -15, -28, -22, -4], "src": "sounds/synth/4-0-v8-screamer.mp3", "boost": false}, {"n": "5.0 V10 Super Sedan", "e": "5.0L V10 NA", "r": "Germany", "f": "V10", "red": 8250, "idle": 800, "t": "A race-bred V10, in a saloon", "fp": [-36, -36, -34, -28, -2, -22, -28, -32, -27, 0, -33, -32, -28, -22, -2, -20], "src": "sounds/synth/5-0-v10-super-sedan.mp3", "boost": false}, {"n": "3.0 Twin-Turbo Six", "e": "3.0L I6 Twin-Turbo", "r": "Germany", "f": "I6", "red": 7200, "idle": 750, "t": "Straight-six, two turbos, lots of crackle", "fp": [-36, -36, -36, -36, -33, 0, -36, -36, -27, -36, -36, -14, -36, -36, -18, -36], "src": "sounds/synth/3-0-twin-turbo-six.mp3", "boost": true}, {"n": "2.5 Turbo Five", "e": "2.5L I5 Turbo", "r": "Germany", "f": "I5", "red": 7000, "idle": 800, "t": "The five-cylinder warble", "fp": [-36, -36, -35, -29, 0, -36, -36, -36, -36, -13, -36, -35, -36, -36, -19, -36], "src": "sounds/synth/2-5-turbo-five.mp3", "boost": true}, {"n": "4.0 Flat-Six Track", "e": "4.0L Flat-6 NA", "r": "Germany", "f": "Flat-6", "red": 9000, "idle": 850, "t": "Flat-six to 9,000 rpm", "fp": [-36, -36, -35, -36, -36, 0, -36, -36, -24, -36, -36, -11, -36, -36, -10, -36], "src": "sounds/synth/4-0-flat-six-track.mp3", "boost": false}, {"n": "2.9 Biturbo V6", "e": "2.9L V6 Biturbo", "r": "Italy", "f": "V6", "red": 7000, "idle": 800, "t": "A supercar-derived V6 in a saloon", "fp": [-36, -36, -32, -33, -36, 0, -36, -32, -22, -36, -36, -13, -36, -30, -11, -32], "src": "sounds/synth/2-9-biturbo-v6.mp3", "boost": true}, {"n": "7.0 Pushrod V8", "e": "7.0L V8 NA", "r": "USA", "f": "V8", "red": 7100, "idle": 700, "t": "Seven litres of pushrod V8", "fp": [-36, -32, -2, -21, -4, -24, -21, 0, -16, -24, -2, -35, -13, -28, -23, -8], "src": "sounds/synth/7-0-pushrod-v8.mp3", "boost": false}, {"n": "6.2 Supercharged V8", "e": "6.2L Supercharged V8", "r": "USA", "f": "V8", "red": 6200, "idle": 750, "t": "Supercharger whine over V8 thunder", "fp": [-36, -34, -1, -16, -3, -34, -18, 0, -14, -28, -2, -28, -13, -24, -25, -8], "src": "sounds/synth/6-2-supercharged-v8.mp3", "boost": false}, {"n": "3.0 Twin-Turbo Six (JDM)", "e": "3.0L I6 Twin-Turbo", "r": "Japan", "f": "I6", "red": 7000, "idle": 800, "t": "The legendary tuner six", "fp": [-36, -36, -34, -36, -36, 0, -35, -36, -24, -36, -36, -13, -36, -34, -12, -36], "src": "sounds/synth/3-0-twin-turbo-six-jdm.mp3", "boost": true}];
+  const CARS = [{"n": "4.0 V8 Screamer", "e": "4.0L V8 NA", "r": "Germany", "f": "V8", "g": "V8", "red": 8400, "idle": 800, "t": "A V8 that revs like a race engine", "fp": [-36, -36, -33, -36, -36, -36, -31, 0, -26, -31, -7, -34, -13, -35, -26, -3], "src": "sounds/synth/4-0-v8-screamer.mp3", "boost": false}, {"n": "5.0 V10 Super Sedan", "e": "5.0L V10 NA", "r": "Germany", "f": "V10", "g": "V10 & V12", "red": 8250, "idle": 800, "t": "A race-bred V10, in a saloon", "fp": [-36, -36, -36, -36, -28, -36, -36, -36, -36, 0, -36, -34, -29, -28, -10, -15], "src": "sounds/synth/5-0-v10-super-sedan.mp3", "boost": false}, {"n": "3.0 Twin-Turbo Six", "e": "3.0L I6 Twin-Turbo", "r": "Germany", "f": "I6", "g": "6-cyl", "red": 7200, "idle": 750, "t": "Straight-six, two turbos, lots of crackle", "fp": [-36, -36, -35, -36, -36, -3, -36, -36, -35, -36, -36, 0, -36, -36, -17, -21], "src": "sounds/synth/3-0-twin-turbo-six.mp3", "boost": true}, {"n": "2.5 Turbo Five", "e": "2.5L I5 Turbo", "r": "Germany", "f": "I5", "g": "4 & 5-cyl", "red": 7000, "idle": 800, "t": "The five-cylinder warble", "fp": [-36, -36, -36, -36, -8, -36, -30, -29, -33, -1, -32, -24, -25, -29, 0, -5], "src": "sounds/synth/2-5-turbo-five.mp3", "boost": true}, {"n": "5.2 Mid-Engine V10", "e": "5.2L V10 NA", "r": "Germany", "f": "V10", "g": "V10 & V12", "red": 8700, "idle": 1000, "t": "Even-fire V10 to 8,700 rpm", "fp": [-36, -36, -36, -36, -32, -36, -36, -36, -36, 0, -34, -31, -28, -36, -19, -28], "src": "sounds/synth/5-2-mid-engine-v10.mp3", "boost": false}, {"n": "6.2 V8 Muscle Sedan", "e": "6.2L V8 NA", "r": "Germany", "f": "V8", "g": "V8", "red": 7200, "idle": 650, "t": "Big V8 thunder, no turbos", "fp": [-36, -36, -36, -36, -24, -32, -36, -1, -27, -25, -12, -25, -5, -11, -14, 0], "src": "sounds/synth/6-2-v8-muscle-sedan.mp3", "boost": false}, {"n": "4.0 Biturbo V8 GT", "e": "4.0L V8 Biturbo", "r": "Germany", "f": "V8", "g": "V8", "red": 7000, "idle": 750, "t": "Hot-vee biturbo V8, built to crackle", "fp": [-36, -36, -33, -36, -36, -33, -36, 0, -21, -25, -7, -36, -7, -26, -23, -3], "src": "sounds/synth/4-0-biturbo-v8-gt.mp3", "boost": true}, {"n": "4.0 Flat-Six Track", "e": "4.0L Flat-6 NA", "r": "Germany", "f": "Flat-6", "g": "6-cyl", "red": 9000, "idle": 850, "t": "Flat-six to 9,000 rpm", "fp": [-36, -36, -32, -36, -36, -5, -36, -36, -31, -36, -36, 0, -35, -35, -12, -17], "src": "sounds/synth/4-0-flat-six-track.mp3", "boost": false}, {"n": "3.7 Turbo Flat-Six", "e": "3.7L Flat-6 Twin-Turbo", "r": "Germany", "f": "Flat-6", "g": "6-cyl", "red": 7200, "idle": 850, "t": "Flat-six with two big turbos", "fp": [-36, -36, -34, -36, -36, -4, -36, -36, -36, -36, -36, 0, -36, -36, -12, -18], "src": "sounds/synth/3-7-turbo-flat-six.mp3", "boost": true}, {"n": "5.7 V10 Hypercar", "e": "5.7L V10 NA", "r": "Germany", "f": "V10", "g": "V10 & V12", "red": 8400, "idle": 950, "t": "A race V10 for the road", "fp": [-36, -36, -36, -36, -28, -36, -36, -36, -36, 0, -36, -33, -33, -28, -12, -19], "src": "sounds/synth/5-7-v10-hypercar.mp3", "boost": false}, {"n": "4.5 Flat-Plane V8", "e": "4.5L V8 NA Flat-Plane", "r": "Italy", "f": "V8", "g": "V8", "red": 9000, "idle": 1000, "t": "Flat-plane V8 to 9,000 rpm", "fp": [-36, -36, -36, -29, -36, -36, -36, -2, -36, -36, -32, -11, -36, -32, -36, 0], "src": "sounds/synth/4-5-flat-plane-v8.mp3", "boost": false}, {"n": "6.5 V12 Grand Tourer", "e": "6.5L V12 NA", "r": "Italy", "f": "V12", "g": "V10 & V12", "red": 8900, "idle": 1000, "t": "Front-engined V12 opera", "fp": [-36, -36, -36, -36, -36, -36, -36, -36, -36, -36, -36, 0, -36, -36, -35, -34], "src": "sounds/synth/6-5-v12-grand-tourer.mp3", "boost": false}, {"n": "3.9 Twin-Turbo V8", "e": "3.9L V8 Twin-Turbo", "r": "Italy", "f": "V8", "g": "V8", "red": 8000, "idle": 900, "t": "Flat-plane V8 with turbos", "fp": [-36, -36, -36, -34, -36, -36, -36, -4, -35, -36, -31, -16, -28, -36, -34, 0], "src": "sounds/synth/3-9-twin-turbo-v8.mp3", "boost": true}, {"n": "6.5 V12 Supercar", "e": "6.5L V12 NA", "r": "Italy", "f": "V12", "g": "V10 & V12", "red": 8700, "idle": 1000, "t": "The loudest V12 on the list", "fp": [-36, -36, -36, -36, -36, -36, -36, -36, -36, -36, -36, 0, -34, -34, -36, -36], "src": "sounds/synth/6-5-v12-supercar.mp3", "boost": false}, {"n": "5.2 V10 Supercar", "e": "5.2L V10 NA", "r": "Italy", "f": "V10", "g": "V10 & V12", "red": 8500, "idle": 1000, "t": "The mid-engine V10, tuned louder", "fp": [-36, -36, -36, -36, -31, -36, -36, -36, -36, 0, -30, -32, -36, -34, -14, -22], "src": "sounds/synth/5-2-v10-supercar.mp3", "boost": false}, {"n": "2.9 Biturbo V6", "e": "2.9L V6 Biturbo", "r": "Italy", "f": "V6", "g": "6-cyl", "red": 7000, "idle": 800, "t": "A supercar-derived V6 in a saloon", "fp": [-36, -36, -35, -36, -36, -3, -36, -36, -28, -30, -36, 0, -34, -30, -10, -15], "src": "sounds/synth/2-9-biturbo-v6.mp3", "boost": true}, {"n": "7.0 Pushrod V8", "e": "7.0L V8 NA", "r": "USA", "f": "V8", "g": "V8", "red": 7100, "idle": 700, "t": "Seven litres of pushrod V8", "fp": [-36, -36, -32, -33, -29, -35, -31, 0, -25, -29, -10, -20, -7, -8, -12, -6], "src": "sounds/synth/7-0-pushrod-v8.mp3", "boost": false}, {"n": "5.0 Muscle V8", "e": "5.0L V8 NA", "r": "USA", "f": "V8", "g": "V8", "red": 7500, "idle": 700, "t": "The modern muscle V8", "fp": [-36, -36, -36, -36, -33, -36, -29, 0, -22, -34, -8, -29, -5, -17, -17, 0], "src": "sounds/synth/5-0-muscle-v8.mp3", "boost": false}, {"n": "6.2 Supercharged V8", "e": "6.2L Supercharged V8", "r": "USA", "f": "V8", "g": "V8", "red": 6200, "idle": 750, "t": "Supercharger whine over V8 thunder", "fp": [-36, -36, -30, -36, -36, -36, -34, 0, -24, -30, -7, -21, -9, -14, -15, -7], "src": "sounds/synth/6-2-supercharged-v8.mp3", "boost": false}, {"n": "5.2 Flat-Plane Muscle V8", "e": "5.2L V8 Flat-Plane", "r": "USA", "f": "V8", "g": "V8", "red": 8250, "idle": 900, "t": "America's flat-plane V8", "fp": [-36, -36, -36, -36, -36, -36, -36, -5, -35, -35, -36, -15, -35, -33, -28, 0], "src": "sounds/synth/5-2-flat-plane-muscle-v8.mp3", "boost": false}, {"n": "'69 Small-Block V8", "e": "4.9L Small-Block V8", "r": "USA", "f": "V8", "g": "V8", "red": 7000, "idle": 900, "t": "Big cam, lumpy idle", "fp": [-36, -29, -23, -24, -21, -18, -18, 0, -4, -7, -2, -13, -13, -15, -11, -7], "src": "sounds/synth/69-small-block-v8.mp3", "boost": false}, {"n": "3.0 Twin-Turbo Six (JDM)", "e": "3.0L I6 Twin-Turbo", "r": "Japan", "f": "I6", "g": "6-cyl", "red": 7000, "idle": 800, "t": "The legendary tuner six", "fp": [-36, -36, -34, -36, -36, -3, -36, -36, -31, -34, -36, 0, -33, -36, -11, -16], "src": "sounds/synth/3-0-twin-turbo-six-jdm.mp3", "boost": true}, {"n": "2.6 Twin-Turbo Six (JDM)", "e": "2.6L I6 Twin-Turbo", "r": "Japan", "f": "I6", "g": "6-cyl", "red": 8000, "idle": 900, "t": "Twin-turbo six with flutter", "fp": [-36, -36, -33, -36, -36, -6, -36, -36, -35, -36, -35, 0, -32, -34, -12, -19], "src": "sounds/synth/2-6-twin-turbo-six-jdm.mp3", "boost": true}, {"n": "3.8 Twin-Turbo V6", "e": "3.8L V6 Twin-Turbo", "r": "Japan", "f": "V6", "g": "6-cyl", "red": 7100, "idle": 750, "t": "A hand-built twin-turbo V6", "fp": [-36, -36, -30, -36, -36, -1, -36, -36, -29, -36, -36, 0, -36, -36, -18, -22], "src": "sounds/synth/3-8-twin-turbo-v6.mp3", "boost": true}, {"n": "2.0 9,000-rpm Four", "e": "2.0L I4 Variable Cam", "r": "Japan", "f": "I4", "g": "4 & 5-cyl", "red": 9000, "idle": 900, "t": "A cam switch at 6,000, redline at 9,000", "fp": [-36, -36, -36, -9, -36, -36, -36, -5, -36, -36, -36, 0, -32, -36, -35, -3], "src": "sounds/synth/2-0-9-000-rpm-four.mp3", "boost": false}, {"n": "Twin-Rotor Turbo", "e": "1.3L Twin-Rotor Turbo", "r": "Japan", "f": "Rotary", "g": "Rotary", "red": 8000, "idle": 900, "t": "Brap brap", "fp": [-36, -29, -27, -4, -25, -23, -26, -10, -20, -22, -5, 0, -1, -21, -13, -9], "src": "sounds/synth/twin-rotor-turbo.mp3", "boost": true}, {"n": "2.5 Turbo Boxer Four", "e": "2.5L Flat-4 Turbo", "r": "Japan", "f": "Flat-4", "g": "4 & 5-cyl", "red": 6700, "idle": 800, "t": "The boxer rumble", "fp": [-36, -36, -29, -9, -24, -32, -15, -3, -12, -26, -4, 0, -5, -18, -7, -7], "src": "sounds/synth/2-5-turbo-boxer-four.mp3", "boost": true}, {"n": "4.8 V10 Wail", "e": "4.8L V10 NA", "r": "Japan", "f": "V10", "g": "V10 & V12", "red": 9000, "idle": 1000, "t": "The angel's wail", "fp": [-36, -36, -36, -36, -32, -36, -36, -36, -36, 0, -35, -33, -28, -29, -23, -32], "src": "sounds/synth/4-8-v10-wail.mp3", "boost": false}];
   const PHASES = [[0,4.0,"Idle"],[4.0,7.0,"Blips"],[7.0,8.9,"Limiter"],[8.9,11.0,"Lift"],[11.0,17.5,"Pull through gears"],[17.5,19.5,"Overrun"],[19.5,21.5,"Cruise"],[21.5,24.0,"Braking"],[24.0,25.5,"Off"]];
   // Two renders of the same drive per car: engine only (default) and with pops & bangs.
   const popsBox = document.getElementById('syn-pops');
@@ -2453,6 +2474,35 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
     }, {once:true});
     audio.load();
   });
+  // ── Filters: region × layout. Unfiltered, show the nine featured engines until "Show all". ──
+  const FEATURED = new Set(["4.0 V8 Screamer","5.0 V10 Super Sedan","3.0 Twin-Turbo Six","2.5 Turbo Five","4.0 Flat-Six Track","2.9 Biturbo V6","7.0 Pushrod V8","6.2 Supercharged V8","3.0 Twin-Turbo Six (JDM)"]);
+  const want = {r:'', g:''};
+  let showAll = false;
+  const more = document.getElementById('syn-more'), count = document.getElementById('syn-count');
+  const empty = document.createElement('p'); empty.className = 'syn-empty'; empty.textContent = 'No engine matches both filters yet. Suggest one below.';
+  function applyFilters(){
+    const filtered = want.r || want.g;
+    let shown = 0;
+    grid.querySelectorAll('.syn-card').forEach(el => {
+      const c = CARS[+el.dataset.i];
+      const ok = (!want.r || c.r === want.r) && (!want.g || c.g === want.g) && (filtered || showAll || FEATURED.has(c.n));
+      el.hidden = !ok; if (ok) shown++;
+    });
+    if (shown) empty.remove(); else grid.appendChild(empty);
+    document.getElementById('syn-more').parentElement.hidden = filtered || showAll;
+    count.textContent = 'Showing ' + shown + ' of ' + CARS.length;
+  }
+  document.querySelectorAll('#syn-filters .syn-fgroup').forEach(gr => {
+    gr.addEventListener('click', e => {
+      const b = e.target.closest('.syn-chip'); if (!b) return;
+      want[gr.dataset.key] = b.dataset.v;
+      gr.querySelectorAll('.syn-chip').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      applyFilters();
+    });
+  });
+  more.addEventListener('click', () => { showAll = true; applyFilters(); });
+  applyFilters();
+
   ['play','pause','ended'].forEach(ev => audio.addEventListener(ev, refresh));
   audio.addEventListener('timeupdate', tick);
   tick();
