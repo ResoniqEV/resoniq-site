@@ -43,7 +43,7 @@ footer a{color:var(--mu);text-decoration:none;font-size:14px} footer a:hover{col
 <header><div class="wrap"><a class="logo" href="/">Res<em>on</em>iq</a><span class="mono">Privacy</span></div></header>
 <main><div class="wrap">
 
-<span class="mono">Last updated 29 November 2026</span>
+<span class="mono">Last updated 7 December 2026</span>
 <h1>Privacy</h1>
 <p class="lead">Short version: if you make a Resoniq account, we keep your email address, your name if you share it, and how you signed in. Everything else stays on your phone or your Resoniq box. We don’t track you and we don’t sell anything about you. Here’s exactly what each part touches.</p>
 <!-- TODO(owner): add the legal name of the business once it is registered. -->
@@ -55,7 +55,7 @@ footer a{color:var(--mu);text-decoration:none;font-size:14px} footer a:hover{col
 <li><strong>Where it’s kept.</strong> Accounts are stored with <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, a hosted database that encrypts data at rest and only accepts encrypted connections, in the United States (AWS us-east-1). Supabase’s sign-in service also keeps routine records such as when you signed in and from which IP address.</li>
 <li><strong>Confirmation codes.</strong> To check that an email address is yours, we send it a 6-digit code from <strong>verify@resoniqev.com</strong> through <a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend</a>, an email delivery service. That’s the only email the app sends. We never store the code itself, only a keyed hash of it (HMAC-SHA256 with a secret only our server has). A code stops working after 10 minutes, after 5 wrong tries, or once it’s used. Email sign-in codes are issued by Supabase’s sign-in service, which also stores a hash, not the code.</li>
 <li><strong>Facebook accounts without an email</strong> (made with a phone number): the app asks for an email address and saves it to your account only after you confirm it with a code.</li>
-<li><strong>On your phone</strong>, your sign-in is kept in the iPhone Keychain, on this device only, and never in backups.</li>
+<li><strong>On your phone</strong>, your sign-in is kept in the iPhone Keychain, or on Android encrypted with an Android Keystore key, on this device only, and never in backups.</li>
 <li><strong>Guest mode</strong> creates no account. It stores a random identifier on your phone and nothing else.</li>
 </ul>
 <p><strong>Deleting your account.</strong> In the app, open Settings → Account → Delete account and data. That deletes your account, your profile and any pending code from our servers, then erases your sign-in, settings, profiles, favorites and paired box from the phone. If you signed in with Apple, deleting your account also tells Apple to stop Resoniq’s access to your Apple ID.</p>
@@ -64,7 +64,7 @@ footer a{color:var(--mu);text-decoration:none;font-size:14px} footer a:hover{col
 <h2><span class="n">02</span>The app</h2>
 <ul>
 <li><strong>Your settings, profiles and favorites</strong> are saved on your phone, not on our servers.</li>
-<li><strong>Bluetooth</strong> is used only to talk to the Resoniq box in your car. The app remembers which box it paired with.</li>
+<li><strong>Bluetooth</strong> is used only to talk to the Resoniq box in your car. The app remembers which box it paired with. On Android 11 and older, Android requires the location permission to scan for Bluetooth devices; the app never reads or stores your location.</li>
 <li><strong>Local network</strong> access is used only to send sound packs and updates to the box over its own Wi-Fi hotspot.</li>
 <li>No analytics, no advertising, no tracking, and no third-party SDKs that collect data.</li>
 </ul>
