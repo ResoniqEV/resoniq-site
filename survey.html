@@ -51,6 +51,7 @@ input[type=text],input[type=email]{width:100%;background:var(--bg-2);border:1px 
 input[type=text]:focus,input[type=email]:focus{outline:none;border-color:var(--accent)}
 input::placeholder{color:var(--mu)}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices.three{grid-template-columns:1fr 1fr 1fr}
 .choice{position:relative}
 .choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .choice span{display:block;height:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:10px;padding:16px;cursor:pointer}
@@ -65,16 +66,16 @@ button:disabled{opacity:.7;cursor:default}
 .err{color:var(--accent);font-size:14px;margin:12px 0 0;min-height:1em}
 .done{display:none}
 .is-done form{display:none}.is-done .done{display:block}
-@media(max-width:520px){.choices{grid-template-columns:1fr}.q-n{min-width:32px;font-size:28px}}
+@media(max-width:520px){.choices,.choices.three{grid-template-columns:1fr}.q-n{min-width:32px;font-size:28px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="/">Res<em>on</em>iq</a><span class="mono">Quick survey</span></div></header>
 <main><div class="wrap">
 
-<span class="mono" style="color:var(--accent)">Two questions · 30 seconds</span>
+<span class="mono" style="color:var(--accent)">Three questions · 30 seconds</span>
 <h1>What EV do you drive?</h1>
-<p class="lead">I'm deciding which cars to test next and what to build. Your answers decide it.</p>
+<p class="lead">I'm deciding which cars to test next, what to build, and how many first kits to make. Your answers decide it.</p>
 
 <form id="survey" novalidate>
   <div class="q"><div class="q-top"><span class="q-n" aria-hidden="true">01</span><div style="flex:1">
@@ -91,11 +92,20 @@ button:disabled{opacity:.7;cursor:default}
     </div>
   </fieldset></div></div>
 
-  <div class="q"><div class="q-top"><span class="q-n" aria-hidden="true">03</span><div style="flex:1">
-    <span class="mono">Optional</span>
+  <div class="q"><div class="q-top"><span class="q-n" aria-hidden="true">03</span><fieldset style="flex:1">
+    <legend><span class="mono">First kits</span><span class="lg">I'm planning a founders' batch: the first 5 Interior Kits, at $449. Would you want one?</span></legend>
+    <div class="choices three">
+      <label class="choice"><input type="radio" name="founders" value="Yes" required><span><b>Yes, save me one</b><small>I'd buy at $449.</small></span></label>
+      <label class="choice"><input type="radio" name="founders" value="Maybe"><span><b>Maybe</b><small>Depends on my car or timing.</small></span></label>
+      <label class="choice"><input type="radio" name="founders" value="Not now"><span><b>Not now</b><small>Just following along.</small></span></label>
+    </div>
+  </fieldset></div></div>
+
+  <div class="q"><div class="q-top"><span class="q-n" aria-hidden="true">04</span><div style="flex:1">
+    <span class="mono">Email</span>
     <label class="big" for="email">Your email, so I know who said what</label>
     <input type="email" id="email" name="email" maxlength="200" autocomplete="email" placeholder="you@example.com">
-    <p class="opt">Only used to reply to you. Leave it blank to stay anonymous.</p>
+    <p class="opt">Only used to reply to you. Needed if you said yes to a first kit, so I can hold one for you. Saying yes doesn't charge you anything.</p>
   </div></div></div>
 
   <div class="send">
@@ -118,13 +128,16 @@ document.getElementById('survey').addEventListener('submit', async e => {
   err.textContent = '';
   if (!car) { err.textContent = 'Tell me which car you drive.'; f.car.focus(); return; }
   if (!speaker) { err.textContent = 'Pick inside or outside.'; f.querySelector('input[name=speaker]').focus(); return; }
+  const founders = (f.querySelector('input[name=founders]:checked') || {}).value;
+  if (!founders) { err.textContent = 'Pick an answer about the first kits.'; f.querySelector('input[name=founders]').focus(); return; }
+  if (founders === 'Yes' && !email) { err.textContent = 'Add your email so I can hold a kit for you.'; f.email.focus(); return; }
   if (email && !email.includes('@')) { err.textContent = 'That email looks off. Fix it or leave it blank.'; f.email.focus(); return; }
   btn.disabled = true; btn.textContent = 'Sending…';
   try {
     const res = await fetch('https://formspree.io/f/mbdedgkz', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ survey_car: car, survey_speaker: speaker, email: email || '(not given)', _subject: 'Resoniq survey: ' + car.slice(0, 60) })
+      body: JSON.stringify({ survey_car: car, survey_speaker: speaker, survey_founders: founders, email: email || '(not given)', _subject: (founders === 'Yes' ? 'Resoniq survey (FOUNDER YES): ' : 'Resoniq survey: ') + car.slice(0, 60) })
     });
     if (!res.ok) throw new Error(res.status);
     document.body.classList.add('is-done');
