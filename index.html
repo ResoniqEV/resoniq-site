@@ -59,7 +59,6 @@ button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .fade,.slide-l,.slide-r,.stagger{opacity:1;transform:none;transition:none}
-  .marquee-track{animation:none!important}
 }
 
 /* ───────────────────────── Buttons ───────────────────────── */
@@ -98,12 +97,12 @@ nav{position:sticky;top:0;z-index:200;background:rgba(12,12,11,.86);backdrop-fil
 .drawer-social a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--tx-2);font-size:14px}
 
 /* ───────────────────────── Hero ───────────────────────── */
-.hero{padding:88px 0 0}
-.hero-grid{display:block}
+.hero{padding:88px 0 96px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .hero h1{max-width:11.5ch}
 .hero-status{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
-.hero-status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(56px,8.6vw,124px);line-height:.9;letter-spacing:.005em;margin:0 0 28px}
+.hero-status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(56px,6.4vw,104px);line-height:.9;letter-spacing:.005em;margin:0 0 28px}
 .hero h1 .hl{color:var(--accent)}
 .hero-tagline{font-size:19px;line-height:1.55;color:var(--tx-2);max-width:520px;margin:0 0 36px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -118,28 +117,18 @@ nav{position:sticky;top:0;z-index:200;background:rgba(12,12,11,.86);backdrop-fil
 .hero-stat-lbl{margin-top:10px}
 
 /* Photo with callouts */
-.car{margin-top:48px}
+.car{margin:0}
 .car-frame{position:relative;border-radius:var(--r);overflow:hidden;background:#111;aspect-ratio:1036/630}
 .car-frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.82)}
-.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:500;box-shadow:0 0 0 6px rgba(255,90,31,.22)}
-.mk::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--accent);opacity:0;animation:ping 2.6s ease-out infinite}
-.mk:nth-of-type(2)::after{animation-delay:.6s}.mk:nth-of-type(3)::after{animation-delay:1.2s}.mk:nth-of-type(4)::after{animation-delay:1.8s}
-@keyframes ping{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.2);opacity:0}}
-@media (prefers-reduced-motion:reduce){.mk::after{animation:none}}
+.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:500;border:2px solid var(--bg)}
 .car-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 2px 0}
-.car-legend{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px;border-top:1px solid var(--line)}
-.lg{padding:18px 20px 0 0;display:grid;grid-template-columns:28px 1fr;gap:12px}
-.lg+.lg{padding-left:20px;border-left:1px solid var(--line)}
+.car-legend{display:grid;grid-template-columns:1fr 1fr;gap:16px 0;margin-top:20px;border-top:1px solid var(--line)}
+.lg{padding:16px 20px 0 0;display:grid;grid-template-columns:28px 1fr;gap:12px}
+.lg:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
 .lg-n{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--mono);font-size:11px}
 .lg h4{margin:0;font-size:14px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
 .lg p{margin:2px 0 0;font-size:13px;color:var(--mu)}
 
-/* Marquee strip */
-.marquee{margin-top:96px;background:var(--accent);color:var(--accent-ink);overflow:hidden;border-block:1px solid #000}
-.marquee-track{display:flex;width:max-content;animation:marq 76s linear infinite}
-.marquee-track span{font-family:var(--display);text-transform:uppercase;font-size:28px;line-height:1;padding:16px 0;white-space:nowrap;display:flex;align-items:center}
-.marquee-track span::after{content:"";width:22px;height:22px;margin:0 26px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
-@keyframes marq{to{transform:translateX(-50%)}}
 
 /* ───────────────────────── Sections ───────────────────────── */
 .section{padding:128px 0;border-top:1px solid var(--line);scroll-margin-top:64px}
@@ -239,19 +228,19 @@ code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px s
 .phone-screen{border-radius:34px;background:#000;padding:22px 18px 18px;min-height:540px;display:flex;flex-direction:column;gap:12px}
 .p-top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
 .p-top i{width:7px;height:7px;border-radius:50%;background:#30d158;display:block}
-.p-title{font-family:var(--body);font-weight:700;font-size:30px;letter-spacing:-.02em;margin:6px 0 2px}
+.p-title{font-family:var(--body);font-weight:600;font-size:30px;letter-spacing:-.02em;margin:6px 0 2px}
 .p-tach{background:#141414;border-radius:20px;padding:16px}
 .p-leds{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin-bottom:14px}
 .p-leds i{height:22px;border-radius:3px;background:#262626;display:block}
 .p-leds i.on{background:#30d158}.p-leds i.on.y{background:#ffd60a}.p-leds i.on.o{background:var(--accent)}
 .p-row{display:flex;justify-content:space-between;align-items:flex-end}
 .p-k{font-size:9px;letter-spacing:.2em;color:#777;font-weight:600}
-.p-gear{font-size:36px;font-weight:800;color:var(--accent);line-height:1}
-.p-rpm{font-size:34px;font-weight:800;line-height:1;text-align:center}
-.p-thr{font-size:22px;font-weight:800;color:var(--accent);line-height:1;text-align:right}
+.p-gear{font-size:36px;font-weight:600;color:var(--accent);line-height:1}
+.p-rpm{font-size:34px;font-weight:600;line-height:1;text-align:center}
+.p-thr{font-size:22px;font-weight:600;color:var(--accent);line-height:1;text-align:right}
 .p-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .p-tile{background:#141414;border-radius:16px;padding:12px}
-.p-tile b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.p-tile b{display:block;font-size:24px;font-weight:600;line-height:1.1}
 .p-tile b.o{color:var(--accent)}
 .p-tile span{font-size:10px;color:#777;letter-spacing:.12em;font-weight:600}
 .p-status{background:#141414;border-radius:16px;padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:6px}
@@ -597,7 +586,6 @@ footer{border-top:1px solid var(--line);margin-top:128px;padding:64px 0 40px}
   .lg+.lg{padding-left:0;border-left:0}
   .mk{width:24px;height:24px;font-size:10px}
   .sim-vol-slider{width:80px}
-  .marquee-track span{font-size:22px}
 }
 /* ── Signup everywhere: hero, waitlist, reminder bar. body.is-signed = joined on this device */
 .hero-signup{max-width:540px}
@@ -729,8 +717,8 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
     <div class="hero-grid">
       <div>
         <div class="hero-status mono"><span class="dot"></span>Now in development — Audi e-tron prototype</div>
-        <h1>Your EV deserves <span class="hl">a voice.</span></h1>
-        <p class="hero-tagline">Real engine sounds, synced to your throttle, your speed, your car.</p>
+        <h1>An engine sound for <span class="hl">your EV</span></h1>
+        <p class="hero-tagline">A box that plugs into your OBD2 port and plays a real engine, synced to your throttle and speed.</p>
         <div class="hero-signup signup">
           <form class="wl-form" data-src="hero" onsubmit="joinWaitlist(event)">
             <input class="wl-input" type="email" name="email" placeholder="you@email.com" required aria-label="Email address" autocomplete="email">
@@ -741,53 +729,41 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
         </div>
         <div class="hero-actions" style="margin-top:18px">
           <a href="#sound" class="btn btn-ghost"><svg class="i i-sm"><use href="#i-play"/></svg>Hear the engines</a>
-          <a href="#demo" class="btn btn-ghost"><svg class="i i-sm"><use href="#i-play"/></svg>Watch it run</a>
         </div>
       </div>
-
+      <figure class="car fade">
+        <div class="car-frame">
+          <img src="car-hero.jpg" alt="The prototype: a grey Audi e-tron, side profile, parked under cherry blossoms" width="1036" height="630">
+          <span class="mk" style="left:84%;top:36%" title="Sound core">01</span>
+          <span class="mk" style="left:88%;top:62%" title="Outside speaker">02</span>
+          <span class="mk" style="left:35%;top:55%" title="Vehicle sync">03</span>
+          <span class="mk" style="left:8%;top:63%" title="Presence channel">04</span>
+        </div>
+        <figcaption class="car-cap">
+          <span class="mono">28 engines · Plugs into OBD2 · Follows your throttle</span>
+        </figcaption>
+        <div class="car-legend">
+          <div class="lg"><span class="lg-n">01</span><div><h4>Sound core</h4><p>Active engine system</p></div></div>
+          <div class="lg"><span class="lg-n">02</span><div><h4>Outside speaker</h4><p>Still being decided</p></div></div>
+          <div class="lg"><span class="lg-n">03</span><div><h4>Vehicle sync</h4><p>Real-time data link</p></div></div>
+          <div class="lg"><span class="lg-n">04</span><div><h4>Presence channel</h4><p>Forward sound stage</p></div></div>
+        </div>
+      </figure>
     </div>
 
     <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="75" data-suffix="ms">75ms</span></div><div class="hero-stat-lbl mono">Pedal to sound</div></div>
-      <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="30" data-suffix="min">30min</span></div><div class="hero-stat-lbl mono">To install</div></div>
+      <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="75" data-suffix="">75</span><small>ms</small></div><div class="hero-stat-lbl mono">Pedal to sound</div></div>
+      <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="30" data-suffix="">30</span><small>min</small></div><div class="hero-stat-lbl mono">To install</div></div>
       <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-count="28" data-suffix="">28</span></div><div class="hero-stat-lbl mono">Engines</div></div>
       <div class="hero-stat"><div class="hero-stat-val">0<small>wires</small></div><div class="hero-stat-lbl mono">No cutting</div></div>
     </div>
 
-    <figure class="car fade" style="margin:48px 0 0">
-      <div class="car-frame">
-        <img src="car-hero.jpg" alt="The prototype: a grey Audi e-tron, side profile, parked under cherry blossoms" width="1036" height="630">
-        <span class="mk" style="left:84%;top:36%" title="Sound core">01</span>
-        <span class="mk" style="left:88%;top:62%" title="Outside speaker">02</span>
-        <span class="mk" style="left:35%;top:55%" title="Vehicle sync">03</span>
-        <span class="mk" style="left:8%;top:63%" title="Presence channel">04</span>
-      </div>
-      <figcaption class="car-cap">
-        <span class="mono">28 engines · Plugs into OBD2 · Follows your throttle · Built for daily driving</span>
-        <span class="mono">Resoniq · active sound system</span>
-      </figcaption>
-      <div class="car-legend">
-        <div class="lg"><span class="lg-n">01</span><div><h4>Sound core</h4><p>Active engine system</p></div></div>
-        <div class="lg"><span class="lg-n">02</span><div><h4>Outside speaker</h4><p>Still being decided</p></div></div>
-        <div class="lg"><span class="lg-n">03</span><div><h4>Vehicle sync</h4><p>Real-time data link</p></div></div>
-        <div class="lg"><span class="lg-n">04</span><div><h4>Presence channel</h4><p>Forward sound stage</p></div></div>
-      </div>
-    </figure>
 
     <div class="demo fade" id="demo">
       <figure class="demo-v demo-tall">
         <video src="media/bench-demo.mp4" poster="media/bench-demo.jpg" controls playsinline preload="none" width="720" height="1280"></video>
         <figcaption><span class="mono">On the bench · real audio</span><b>The real box, driven from the app</b></figcaption>
       </figure>
-    </div>
-  </div>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Plugs into your OBD2 port</span><span>28 engines built in</span><span>Follows your right foot</span><span>No wire cutting</span><span>Pops &amp; bangs</span><span>Daily driven</span>
-      <span>Plugs into your OBD2 port</span><span>28 engines built in</span><span>Follows your right foot</span><span>No wire cutting</span><span>Pops &amp; bangs</span><span>Daily driven</span>
-      <span>Plugs into your OBD2 port</span><span>28 engines built in</span><span>Follows your right foot</span><span>No wire cutting</span><span>Pops &amp; bangs</span><span>Daily driven</span>
-      <span>Plugs into your OBD2 port</span><span>28 engines built in</span><span>Follows your right foot</span><span>No wire cutting</span><span>Pops &amp; bangs</span><span>Daily driven</span>
     </div>
   </div>
 </header>
@@ -890,7 +866,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
     <div class="sec-head">
       <div class="sec-index"><b>03</b><span class="mono">Speaker system</span></div>
       <div>
-        <h2>Layered audio.<br>Real presence.</h2>
+        <h2>One speaker today.<br>A sound stage next</h2>
         <p class="lead">Phase 3 expands from a single interior speaker to a full directional sound stage, inside and out.</p>
       </div>
     </div>
@@ -1183,7 +1159,7 @@ body.is-signed .signup .signup-done,body.is-signed .signup .wl-success{display:b
     <div class="sec-head">
       <div class="sec-index"><b>08</b><span class="mono">Pricing</span></div>
       <div>
-        <h2>One kit. The full experience.</h2>
+        <h2>The Interior Kit, $499</h2>
         <p class="lead">The Interior Kit is the full experience inside your car. An outside speaker is still being decided. Free US shipping, a 1-year warranty and 30-day returns. Waitlist members get <strong>10% off</strong> at launch.</p>
       </div>
     </div>
